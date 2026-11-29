@@ -68,3 +68,20 @@ describe("català", () => {
     expect(iNoms(["Laura", "Antònia", "Irene"])).toBe("la Laura, l'Antònia i la Irene");
   });
 });
+
+import { estatBloc } from "../regles/normes";
+describe("guardiola", () => {
+  const plans = [
+    { mes: 1, estat: "fet", cost_real: 35, cost_previst: 30 },
+    { mes: 2, estat: "anunciat", cost_real: null, cost_previst: 20 },
+    { mes: 3, estat: "pendent", cost_real: null, cost_previst: null },
+    { mes: 4, estat: "pendent", cost_real: null, cost_previst: null },
+  ];
+  it("suma el cost real (o el previst) del bloc", () => {
+    expect(estatBloc(plans, 1)).toEqual({ gastat: 55, restant: 45, perPla: 45 });
+  });
+  it("pot excloure el pla que s'està editant", () => {
+    expect(estatBloc(plans, 1, 3)).toEqual({ gastat: 55, restant: 45, perPla: 45 });
+    expect(estatBloc(plans, 1, 2)).toEqual({ gastat: 35, restant: 65, perPla: 32.5 });
+  });
+});

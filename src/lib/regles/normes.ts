@@ -44,3 +44,24 @@ export function errorMoure(nova: Date, anunciada: Date, ara: Date = new Date()):
     return "Un cop anunciat, el pla només es pot moure 7 dies endavant o enrere";
   return null;
 }
+
+/** Mínim de dades d'un pla per calcular la guardiola. */
+type PlaCost = { mes: number; estat: string; cost_real: number | null; cost_previst: number | null };
+
+/**
+ * Estat de la guardiola d'un bloc (per persona): gastat (cost real, o previst
+ * si encara no hi ha el real), restant i suggeriment per a cada pla pendent.
+ * `excepteMes` treu un pla del càlcul (per avaluar-lo abans de desar-lo).
+ */
+export function estatBloc(plans: PlaCost[], bloc: number, excepteMes?: number) {
+  const delBloc = plans.filter((p) => blocDeMes(p.mes) === bloc && p.mes !== excepteMes);
+  const gastat = delBloc.reduce((s, p) => s + Number(p.cost_real ?? p.cost_previst ?? 0), 0);
+  const restant = PRESSUPOST_PER_BLOC - gastat;
+  const senseCost = delBloc.filter((p) => p.cost_real == null && p.cost_previst == null).length
+    + (excepteMes ? 1 : 0);
+  return {
+    gastat,
+    restant,
+    perPla: senseCost > 0 ? Math.max(0, restant) / senseCost : 0,
+  };
+}

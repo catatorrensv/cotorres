@@ -34,10 +34,24 @@
 
   --animate-balanceig: balanceig 2.4s ease-in-out infinite;
   --animate-apareix: apareix 0.4s ease-out both;
+  --animate-girar: girar 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+  --animate-bot: bot 0.6s ease-in-out infinite alternate;
 
   @keyframes balanceig {
     0%, 100% { transform: rotate(-4deg); }
     50% { transform: rotate(4deg); }
+  }
+  @keyframes girar {
+    from { opacity: 0; transform: perspective(600px) rotateY(90deg) scale(0.8); }
+    to { opacity: 1; transform: perspective(600px) rotateY(0) scale(1); }
+  }
+  @keyframes bot {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+  }
+  @keyframes confeti {
+    from { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0.8; }
   }
   @keyframes apareix {
     from { opacity: 0; transform: translateY(8px) scale(0.98); }

@@ -105,11 +105,22 @@ Gmail (gratis, fins a 500 correus/dia):
 1. Entra **tu primer** a `https://cotorrades.vercel.app/entrar?invitacio=<CODI>` i tria
    "Cata Torrens".
 2. Comparteix el mateix enllaç al grup de WhatsApp.
-3. Si algú tria un nom equivocat, l'admin el pot alliberar (`admin_alliberar_perfil`). Si
-   l'enllaç arriba on no toca, canvia el codi (`admin_codi_invitacio('nou-codi')`).
-   *(Fase 1: tot això tindrà botons al panell d'admin.)*
+3. Tot es gestiona des de **Perfil → 👑 Panell d'admin**:
+   - copiar o enviar per WhatsApp l'enllaç d'invitació, i canviar-ne el codi;
+   - veure qui ha entrat i **alliberar** un nom triat per error;
+   - **llançar el sorteig** de l'ordre (31 de desembre) i el de parelles (finals d'agost), i
+     anul·lar-los si cal;
+   - tornar un pla a esborrany ("desanunciar"). Des de la fitxa de qualsevol pla, l'admin pot
+     editar-ho tot sense les restriccions de les normes.
 
-### 2.5 Notificacions push i cron *(Fase 2)*
+### 2.5 El 31 de desembre
+
+1. Comprova al panell d'admin que les 8 han entrat (8/8). El sorteig també funciona si en falta
+   alguna: el seu mes queda assignat igualment i ho veurà quan entri.
+2. Toca **🎲 Llançar el sorteig!** L'app t'obre l'animació de revelació.
+3. Cada cotorra veurà la mateixa animació el primer cop que obri l'app després del sorteig.
+
+### 2.6 Notificacions push i cron *(Fase 2)*
 
 Pendent: claus VAPID i el cron diari de Vercel (recordatori a l'organitzadora quan queden
 14 dies i no ha anunciat el pla; avisos 1 setmana i 1 dia abans; vots...) (que també evita que Supabase Free pausi el
@@ -156,12 +167,22 @@ src/
     entrar/            login amb codi de 6 xifres (+ invitació)
     qui-ets/           triar el teu nom el primer cop
     (app)/             app privada (layout amb barra inferior)
-      page.tsx         inici
-      calendari/ normes/ perfil/ benvinguda/
+      page.tsx         inici: compte enrere, el teu pla, guardiola
+      benvinguda/      onboarding: instal·lar (iPhone/Android), avisos, calendari
+      calendari/       els 12 mesos
+      pla/[mes]/       fitxa del pla + editor (pista, anunci, resultat) + .ics
+      sorteig/[id]/    animació de revelació del sorteig
+      perfil/          foto, nom, subscripció al calendari
+      admin/           panell de l'administradora
+      normes/
+    api/cal/[token]/   calendari de subscripció (webcal://) amb token personal
     manifest.ts        manifest de la PWA
   components/          Mascota (SVG), UI (Boto, Targeta), barra inferior
   lib/
     supabase/          clients (servidor, navegador, admin)
+    dades.ts           dades de l'any (plans + perfils) per petició
+    ics.ts             generació .ics i enllaços de Google Calendar
+    imatges.ts         compressió d'imatges al navegador
     regles/            normes del joc i dates (Europe/Madrid) + tests
     sessio.ts          sessió i perfil de la petició
     text.ts            ajudes de català ("la Marta", "l'Antònia")

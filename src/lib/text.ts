@@ -30,3 +30,8 @@ export function euros(n: number): string {
     style: "currency", currency: "EUR", maximumFractionDigits: n % 1 === 0 ? 0 : 2,
   }).format(n);
 }
+
+/** Primera lletra en majúscula ("dissabte, 23 de gener" → "Dissabte, 23 de gener"). */
+export function majuscula(s: string): string {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}

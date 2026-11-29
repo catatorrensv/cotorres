@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Mascota } from "@/components/Mascota";
-import { classesBotoEnllac } from "@/components/ui/Boto";
+import { urlCalendari } from "@/lib/origen";
 import { getCotorra } from "@/lib/sessio";
+import { Onboarding } from "./Onboarding";
 
 export const metadata: Metadata = { title: "Benvinguda" };
 
-/** Onboarding (versió inicial; la guia completa d'instal·lació arriba a la Fase 1). */
+/** Onboarding: instal·lar la PWA, notificacions i subscripció al calendari. */
 export default async function BenvingudaPage() {
-  const { perfil } = await getCotorra();
-  return (
-    <div className="flex flex-col items-center gap-4 py-10 text-center">
-      <Mascota className="size-32" balanceja />
-      <h1 className="text-3xl font-semibold text-cotorra-700">Benvinguda, {perfil.nom}!</h1>
-      <p>Ja ets oficialment a la gàbia de les cotorres 🎉</p>
-      <Link href="/" className={classesBotoEnllac}>Som-hi!</Link>
-    </div>
-  );
+  const { supabase, perfil } = await getCotorra();
+  const { data: token } = await supabase.from("calendar_tokens").select("token").maybeSingle();
+  return <Onboarding nom={perfil.nom} urlCalendari={token ? await urlCalendari(token.token) : null} />;
 }
