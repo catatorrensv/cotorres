@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/*
+ * Tema Cotorrades: verd cotorra + groc + coral, càlid i alegre.
+ * Colors com a tokens perquè Tailwind generi utilitats (bg-cotorra-500...).
+ */
+@theme {
+  --color-cotorra-50: #eefbf1;
+  --color-cotorra-100: #d6f5dd;
+  --color-cotorra-200: #aeeabd;
+  --color-cotorra-300: #8edc8a;
+  --color-cotorra-400: #4cc771;
+  --color-cotorra-500: #2db55d;
+  --color-cotorra-600: #1e8e4a;
+  --color-cotorra-700: #18703c;
+  --color-cotorra-800: #155a33;
+  --color-cotorra-900: #0f3d24;
+
+  --color-groc-100: #fff5d1;
+  --color-groc-300: #ffe27a;
+  --color-groc-400: #ffc93c;
+  --color-groc-600: #c99400;
+
+  --color-coral-100: #ffe3df;
+  --color-coral-300: #ff8a7a;
+  --color-coral-400: #ff6b57;
+  --color-coral-600: #e2483a;
+
+  --color-crema: #fffbf0;
+  --color-tinta: #1d2a22;
+
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --font-display: var(--font-fredoka), var(--font-nunito), ui-rounded, sans-serif;
+
+  --animate-balanceig: balanceig 2.4s ease-in-out infinite;
+  --animate-apareix: apareix 0.4s ease-out both;
+
+  @keyframes balanceig {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+  @keyframes apareix {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-crema);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  /* Respecta el "notch" i la barra inferior de l'iPhone. */
+  padding-top: env(safe-area-inset-top);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

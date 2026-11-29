@@ -1,0 +1,70 @@
+import { describe, expect, it } from "vitest";
+import { blocDeMes, errorAnunci, errorDataDinsMes, errorMoure, mesosDelBloc, tipusDeMes } from "../regles/normes";
+import { dateAMadrid, deMes, diesEntre, madridADate } from "../regles/temps";
+import { ambArticle, iNoms } from "../text";
+
+describe("temps (Europe/Madrid)", () => {
+  it("converteix hora local de Madrid a UTC a l'hivern i a l'estiu", () => {
+    expect(madridADate("2027-01-23T18:00").toISOString()).toBe("2027-01-23T17:00:00.000Z");
+    expect(madridADate("2027-07-10T18:00").toISOString()).toBe("2027-07-10T16:00:00.000Z");
+  });
+  it("fa el camí d'anada i tornada", () => {
+    expect(dateAMadrid(madridADate("2027-03-28T03:30"))).toBe("2027-03-28T03:30");
+    expect(dateAMadrid(madridADate("2027-10-31T12:00"))).toBe("2027-10-31T12:00");
+  });
+  it("compta dies naturals a Madrid", () => {
+    // 23:30 de Madrid del dia 1 i 00:30 del dia 2 → 1 dia de diferència
+    expect(diesEntre(madridADate("2027-02-01T23:30"), madridADate("2027-02-02T00:30"))).toBe(1);
+    expect(diesEntre(madridADate("2027-06-28T18:00"), madridADate("2027-07-05T10:00"))).toBe(7);
+  });
+  it("escriu 'de' o 'd'' davant del mes", () => {
+    expect(deMes(1)).toBe("de gener");
+    expect(deMes(4)).toBe("d'abril");
+    expect(deMes(8)).toBe("d'agost");
+    expect(deMes(10)).toBe("d'octubre");
+  });
+});
+
+describe("estructura de l'any", () => {
+  it("blocs de 3 mesos", () => {
+    expect([1, 3, 4, 6, 7, 9, 10, 12].map(blocDeMes)).toEqual([1, 1, 2, 2, 3, 3, 4, 4]);
+    expect(mesosDelBloc(3)).toEqual([7, 8, 9]);
+  });
+  it("gen–ago sola, set–des parella", () => {
+    expect(tipusDeMes(8)).toBe("sola");
+    expect(tipusDeMes(9)).toBe("parella");
+  });
+});
+
+describe("normes de dates", () => {
+  const ara = madridADate("2027-01-01T12:00");
+  it("la data ha de ser dins del mes", () => {
+    expect(errorDataDinsMes(madridADate("2027-01-31T23:00"), 2027, 1)).toBeNull();
+    expect(errorDataDinsMes(madridADate("2027-02-01T00:30"), 2027, 1)).not.toBeNull();
+  });
+  it("cal anunciar 7 dies abans", () => {
+    expect(errorAnunci(madridADate("2027-01-08T12:00"), ara)).toBeNull();
+    expect(errorAnunci(madridADate("2027-01-08T11:59"), ara)).not.toBeNull();
+  });
+  it("només es pot moure ±7 dies de la data anunciada", () => {
+    const anunciada = madridADate("2027-01-20T18:00");
+    expect(errorMoure(madridADate("2027-01-27T21:00"), anunciada, ara)).toBeNull();
+    expect(errorMoure(madridADate("2027-01-13T10:00"), anunciada, ara)).toBeNull();
+    expect(errorMoure(madridADate("2027-01-28T10:00"), anunciada, ara)).not.toBeNull();
+    expect(errorMoure(madridADate("2026-12-31T10:00"), anunciada, ara)).toMatch(/passat/);
+  });
+});
+
+describe("català", () => {
+  it("article personal", () => {
+    expect(ambArticle("Marta")).toBe("la Marta");
+    expect(ambArticle("Antònia")).toBe("l'Antònia");
+    expect(ambArticle("Espe")).toBe("l'Espe");
+    expect(ambArticle("Irene")).toBe("la Irene");
+    expect(ambArticle("Cataina")).toBe("la Cataina");
+  });
+  it("llistes de noms", () => {
+    expect(iNoms(["Marta", "Espe"])).toBe("la Marta i l'Espe");
+    expect(iNoms(["Laura", "Antònia", "Irene"])).toBe("la Laura, l'Antònia i la Irene");
+  });
+});

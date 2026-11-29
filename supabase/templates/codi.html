@@ -1,0 +1,9 @@
+<!-- Plantilla del correu d'accés (Supabase → Authentication → Emails →
+     "Magic Link" i "Confirm signup"). {{ .Token }} és el codi de 6 xifres. -->
+<div style="font-family: 'Nunito', Arial, sans-serif; max-width: 420px; margin: 0 auto; padding: 24px; background: #fffbf0; border-radius: 24px; color: #1d2a22; text-align: center;">
+  <div style="font-size: 48px;">🦜</div>
+  <h1 style="color: #18703c; font-size: 24px; margin: 8px 0;">Piu piu! El teu codi és:</h1>
+  <p style="font-size: 40px; font-weight: bold; letter-spacing: 8px; color: #1e8e4a; background: #ffffff; border-radius: 16px; padding: 16px; margin: 16px 0;">{{ .Token }}</p>
+  <p>Escriu-lo a l'app <strong>Cotorrades</strong> per entrar. Caduca d'aquí a una hora.</p>
+  <p style="font-size: 13px; color: #6b7a70; margin-top: 24px;">Si no has demanat aquest codi, pots ignorar aquest correu.</p>
+</div>
