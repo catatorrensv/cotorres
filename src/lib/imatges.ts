@@ -24,7 +24,7 @@ export async function comprimirImatge(
   ctx.drawImage(bmp, sx, sy, sw, sh, 0, 0, amplada, alcada);
   bmp.close();
   const blob = await new Promise<Blob>((ok, ko) =>
-    canvas.toBlob((b) => (b ? ok(b) : ko(new Error("No s'ha pogut comprimir la imatge"))), "image/jpeg", qualitat),
+    canvas.toBlob((b) => (b ? ok(b) : ko(new Error("No s'ha pogut comprimir s'imatge"))), "image/jpeg", qualitat),
   );
   return { blob, amplada, alcada };
 }

@@ -39,12 +39,12 @@ export default async function AdminPage() {
       </header>
 
       <Targeta className="flex flex-col gap-3">
-        <Seccio etiqueta="Invitació">Enllaç per a la gàbia</Seccio>
+        <Seccio etiqueta="Invitació">Enllaç per a sa gàbia</Seccio>
         <EnllacInvitacio url={`${await origen()}/entrar?invitacio=${encodeURIComponent(String(codi ?? ""))}`} />
       </Targeta>
 
       <Targeta className="flex flex-col gap-3">
-        <Seccio etiqueta={`${(perfils ?? []).filter((p) => p.user_id).length} de 8 han entrat`}>Les cotorres</Seccio>
+        <Seccio etiqueta={`${(perfils ?? []).filter((p) => p.user_id).length} de 8 han entrat`}>Ses cotorres</Seccio>
         <ul className="flex flex-col gap-3">
           {(perfils ?? []).map((p) => (
             <li key={p.id} className="flex items-center gap-3">
@@ -57,7 +57,7 @@ export default async function AdminPage() {
                 <BotoAccio
                   petit
                   text="Alliberar"
-                  confirmacio={`Alliberar el perfil de ${p.nom_complet}? Haurà de tornar a triar el nom.`}
+                  confirmacio={`Alliberar es perfil de ${p.nom_complet}? Haurà de tornar a triar es nom.`}
                   accio={accions.alliberarPerfil.bind(null, p.id)}
                 />
               )}
@@ -67,18 +67,18 @@ export default async function AdminPage() {
       </Targeta>
 
       <Targeta className="flex flex-col gap-3">
-        <Seccio etiqueta="Gener – agost">Sorteig dels mesos</Seccio>
+        <Seccio etiqueta="Gener – agost">Sorteig des mesos</Seccio>
         {ordre ? (
           <>
             <p className="text-sm text-stone-600">Fet el {formatData(new Date(ordre.llancat_at))} a les {formatHora(new Date(ordre.llancat_at))}.</p>
-            <Link href={`/sorteig/${ordre.id}`} className="text-sm font-medium text-cotorra-700 underline underline-offset-4">Tornar a veure l&apos;animació</Link>
-            <BotoAccio variant="perill" text="Anul·lar el sorteig"
-              confirmacio="Segur? S'esborraran les organitzadores de gener–agost i el podràs tornar a fer."
+            <Link href={`/sorteig/${ordre.id}`} className="text-sm font-medium text-cotorra-700 underline underline-offset-4">Tornar a veure s&apos;animació</Link>
+            <BotoAccio variant="perill" text="Anul·lar es sorteig"
+              confirmacio="Segur? S'esborraran ses organitzadores de gener–agost i el podràs tornar a fer."
               accio={accions.resetSorteig.bind(null, "ordre_individual")} />
           </>
         ) : (
-          <BotoAccio variant="principal" text="Llançar el sorteig"
-            confirmacio="Llançar el sorteig de l'ordre? Totes veuran el resultat."
+          <BotoAccio variant="principal" text="Llançar es sorteig"
+            confirmacio="Llançar es sorteig de s'ordre? Totes veuran es resultat."
             accio={accions.llancarSorteig.bind(null, "ordre_individual")} />
         )}
       </Targeta>
@@ -88,14 +88,14 @@ export default async function AdminPage() {
         {parelles ? (
           <>
             <p className="text-sm text-stone-600">Fet el {formatData(new Date(parelles.llancat_at))} a les {formatHora(new Date(parelles.llancat_at))}.</p>
-            <Link href={`/sorteig/${parelles.id}`} className="text-sm font-medium text-cotorra-700 underline underline-offset-4">Tornar a veure l&apos;animació</Link>
-            <BotoAccio variant="perill" text="Anul·lar el sorteig de parelles"
-              confirmacio="Segur? S'esborraran les parelles i el podràs tornar a fer."
+            <Link href={`/sorteig/${parelles.id}`} className="text-sm font-medium text-cotorra-700 underline underline-offset-4">Tornar a veure s&apos;animació</Link>
+            <BotoAccio variant="perill" text="Anul·lar es sorteig de parelles"
+              confirmacio="Segur? S'esborraran ses parelles i el podràs tornar a fer."
               accio={accions.resetSorteig.bind(null, "parelles")} />
           </>
         ) : (
-          <BotoAccio text="Llançar el sorteig de parelles"
-            confirmacio="Llançar el sorteig de parelles? (Toca a finals d'agost.)"
+          <BotoAccio text="Llançar es sorteig de parelles"
+            confirmacio="Llançar es sorteig de parelles? (Toca a finals d'agost.)"
             accio={accions.llancarSorteig.bind(null, "parelles")} />
         )}
       </Targeta>
@@ -104,7 +104,7 @@ export default async function AdminPage() {
         <Targeta className="flex flex-col gap-3">
           <Seccio etiqueta="Correccions">Plans anunciats</Seccio>
           <p className="text-sm text-stone-500">
-            Des de la fitxa de cada pla pots editar-ho tot (dates, costos…) sense les restriccions de les normes.
+            Des de sa fitxa de cada pla pots editar-ho tot (dates, costos…) sense ses restriccions de ses normes.
           </p>
           {anunciats.map((p) => (
             <div key={p.slot_id} className="flex items-center gap-3">

@@ -55,17 +55,18 @@ describe("normes de dates", () => {
   });
 });
 
-describe("català", () => {
-  it("article personal", () => {
-    expect(ambArticle("Marta")).toBe("la Marta");
-    expect(ambArticle("Antònia")).toBe("l'Antònia");
-    expect(ambArticle("Espe")).toBe("l'Espe");
-    expect(ambArticle("Irene")).toBe("la Irene");
-    expect(ambArticle("Cataina")).toBe("la Cataina");
+describe("català de Mallorca", () => {
+  it("article personal balear (na / n')", () => {
+    expect(ambArticle("Marta")).toBe("na Marta");
+    expect(ambArticle("Antònia")).toBe("n'Antònia");
+    expect(ambArticle("Espe")).toBe("n'Espe");
+    expect(ambArticle("Irene")).toBe("na Irene");
+    expect(ambArticle("Cataina")).toBe("na Cataina");
+    expect(ambArticle("Catalina Arbona")).toBe("na Catalina Arbona");
   });
   it("llistes de noms", () => {
-    expect(iNoms(["Marta", "Espe"])).toBe("la Marta i l'Espe");
-    expect(iNoms(["Laura", "Antònia", "Irene"])).toBe("la Laura, l'Antònia i la Irene");
+    expect(iNoms(["Marta", "Espe"])).toBe("na Marta i n'Espe");
+    expect(iNoms(["Laura", "Antònia", "Irene"])).toBe("na Laura, n'Antònia i na Irene");
   });
 });
 

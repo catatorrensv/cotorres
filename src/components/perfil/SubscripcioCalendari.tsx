@@ -25,12 +25,12 @@ export function SubscripcioCalendari({ url }: { url: string }) {
         }}
       >
         {copiat ? <Check className="size-4" aria-hidden /> : <Link2 className="size-4" aria-hidden />}
-        {copiat ? "Copiat" : "Copiar l'enllaç"}
+        {copiat ? "Copiat" : "Copiar s'enllaç"}
       </button>
       <p className="mt-1 text-[13px] leading-relaxed text-stone-500">
-        Els plans s&apos;hi afegeixen i s&apos;actualitzen sols. Apple ho refresca cada hora aproximadament; Google pot
-        trigar fins a un dia. Si amb Google no funciona des del mòbil, fes-ho des de l&apos;ordinador: Google Calendar →
-        «Altres calendaris» → «+» → «Des d&apos;un URL». L&apos;enllaç és personal: no el comparteixis.
+        Es plans s&apos;hi afegeixen i s&apos;actualitzen sols. Apple ho refresca cada hora aproximadament; Google pot
+        trigar fins a un dia. Si amb Google no funciona des del mòbil, fes-ho des de s&apos;ordinador: Google Calendar →
+        «Altres calendaris» → «+» → «Des d&apos;un URL». S&apos;enllaç és personal: no el comparteixis.
       </p>
     </div>
   );

@@ -70,6 +70,6 @@ values
       'Celler de Binissalem', 'https://maps.google.com/?q=Binissalem',
       35, '2027-01-02 10:00+01', '2027-01-23 18:00+01',
       (select id from public.profiles where ordre = 1)),
-  (2, null, null, 'Ens embrutarem les mans 🏺', '2027-01-10 12:00+01',
+  (2, null, null, 'Ens embrutarem ses mans 🏺', '2027-01-10 12:00+01',
       null, null, null, null, null, null, null,
       (select id from public.profiles where ordre = 2));

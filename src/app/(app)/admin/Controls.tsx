@@ -44,7 +44,7 @@ export function BotoAccio({
 export function EnllacInvitacio({ url }: { url: string }) {
   const [copiat, setCopiat] = useState(false);
   const [r, accio, pendent] = useActionState(canviarCodi, null);
-  const text = `🦜 Piu piu! Entra a Cotorrades, la nostra app per al 2027: ${url}`; // (al WhatsApp sí que hi va la cotorra)
+  const text = `🦜 Piu piu! Entra a Cotorrades, sa nostra app per a 2027: ${url}`; // (al WhatsApp sí que hi va la cotorra)
   return (
     <div className="flex flex-col gap-3">
       <p className="break-all rounded-lg bg-stone-100 px-3 py-2.5 font-mono text-[13px] text-stone-700">{url}</p>
@@ -62,10 +62,10 @@ export function EnllacInvitacio({ url }: { url: string }) {
         </a>
       </div>
       <form action={accio} className="flex flex-col gap-2">
-        <Camp etiqueta="Canviar el codi" name="codi" minLength={6} required placeholder="codi-nou-secret"
-          ajuda="Fes-ho si l'enllaç ha arribat a qui no toca. Qui ja és dins no es veu afectada." />
+        <Camp etiqueta="Canviar es codi" name="codi" minLength={6} required placeholder="codi-nou-secret"
+          ajuda="Fes-ho si s'enllaç ha arribat a qui no toca. Qui ja és dins no es veu afectada." />
         <Missatge r={r} />
-        <Boto type="submit" variant="secundari" disabled={pendent}>Canviar el codi</Boto>
+        <Boto type="submit" variant="secundari" disabled={pendent}>Canviar es codi</Boto>
       </form>
     </div>
   );

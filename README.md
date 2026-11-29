@@ -24,7 +24,7 @@ puntuacions, fotos, rànquing i premis. Tota en català.
 ## 1. Com funciona l'accés
 
 - Hi ha **8 perfils fixos** creats per la base de dades (Marta, Cataina, Catalina Arbona, Antònia,
-  Espe, Laura, Irene i Cata). El de la Cata és l'**administradora**.
+  Espe, Laura, Irene i Cata). El de na Cata és l'**administradora**.
 - L'admin comparteix per WhatsApp un **enllaç d'invitació** amb un codi secret:
   `https://cotorrades.vercel.app/entrar?invitacio=CODI`
 - Cada amiga escriu el seu correu, rep un **codi de 6 xifres** i el posa a l'app.
@@ -63,7 +63,7 @@ puntuacions, fotos, rànquing i premis. Tota en català.
 5. **Authentication → Auth Hooks → Add hook → "Before User Created"** → tipus *Postgres* →
    esquema `public`, funció `hook_abans_crear_usuaria`.
 6. **Authentication → Emails → Templates:** a **"Magic Link"** i a **"Confirm signup"** posa com a
-   assumpte `El teu codi per entrar a Cotorrades` i enganxa el contingut de
+   assumpte `Es teu codi per entrar a Cotorrades` i enganxa el contingut de
    [`supabase/templates/codi.html`](supabase/templates/codi.html).
 7. **Authentication → URL Configuration:** *Site URL* = `https://cotorrades.vercel.app`.
 
@@ -185,7 +185,7 @@ src/
     imatges.ts         compressió d'imatges al navegador
     regles/            normes del joc i dates (Europe/Madrid) + tests
     sessio.ts          sessió i perfil de la petició
-    text.ts            ajudes de català ("la Marta", "l'Antònia")
+    text.ts            ajudes de català de Mallorca ("na Marta", "n'Antònia")
   proxy.ts             refresca la sessió i protegeix les rutes
 supabase/
   migrations/          esquema, RLS i funcions (sortejos, plans…)
@@ -209,7 +209,25 @@ scripts/generar-icones.mjs
 
 Les mateixes regles són a `src/lib/regles/normes.ts` per avisar a la UI abans d'enviar.
 
-## 7. Límits dels plans gratuïts
+## 7. Llengua: català de Mallorca
+
+Som de Mallorca i salam, així que tots els textos de l'app segueixen aquestes pautes:
+
+| | Estàndard | A Cotorrades |
+|---|---|---|
+| Article personal | la Marta, l'Antònia | **na** Marta, **n'**Antònia, **n'**Espe, na Irene |
+| Article salat | el pla, la data, l'app, els plans, les normes | **es** pla, **sa** data, **s'**app, **es** plans, **ses** normes |
+| Contraccions | del pla, al calendari | **des** pla, **an es** calendari |
+| 1a persona plural | comencem, organitzem | **començam**, **organitzam** |
+
+- L'article personal es genera amb `ambArticle()` de `src/lib/text.ts` (si cal una forma
+  concreta per a algun nom, s'afegeix a `EXCEPCIONS`).
+- Excepció: les opcions de menú de Safari i Chrome («Afegeix a la pantalla d'inici»,
+  «Instal·la l'aplicació») es copien tal com les mostra el mòbil.
+- Els missatges d'error de la base de dades també són en mallorquí
+  (migració `…_missatges_mallorquins.sql`).
+
+## 8. Límits dels plans gratuïts
 
 - **Supabase Free:** 500 MB de base de dades, 1 GB de fitxers, ~5 GB/mes de trànsit. Les fotos
   es comprimiran al mòbil (~1600 px) i es guardaran amb miniatura. **El projecte es pausa després

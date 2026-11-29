@@ -60,7 +60,7 @@ export function Revelacio({
   }, [fase, revelades, entrades.length, totsElsNoms]);
 
   const actual = entrades[revelades];
-  const titol = tipus === "parelles" ? "Sorteig de parelles" : "Sorteig dels mesos";
+  const titol = tipus === "parelles" ? "Sorteig de parelles" : "Sorteig des mesos";
 
   async function acabar() {
     await marcarVist(drawId);
@@ -84,8 +84,8 @@ export function Revelacio({
         <div className="relative mt-auto flex flex-col gap-3 animate-apareix">
           <p className="mb-6 text-center font-display text-xl leading-relaxed text-white/80 italic">
             {tipus === "parelles"
-              ? "Ha arribat l'hora de saber amb qui organitzaràs el pla de tardor."
-              : "Ha arribat el moment de saber quin mes organitzarà cadascuna."}
+              ? "Ha arribat s'hora de saber amb qui organitzaràs es pla de tardor."
+              : "Ha arribat es moment de saber quin mes organitzarà cadascuna."}
           </p>
           <Boto type="button" variant="clar" onClick={() => setFase("revelant")}>
             Revelar
@@ -116,9 +116,9 @@ export function Revelacio({
 
       {fase === "fi" && (
         <div className="relative mt-auto flex flex-col gap-4 pt-8 animate-apareix">
-          <p className="text-center font-display text-2xl">Que comenci la temporada.</p>
+          <p className="text-center font-display text-2xl">Que comenci sa temporada.</p>
           <Boto type="button" variant="clar" onClick={acabar}>
-            Veure el calendari
+            Veure es calendari
           </Boto>
         </div>
       )}

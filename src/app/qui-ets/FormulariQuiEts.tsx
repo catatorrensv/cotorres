@@ -12,7 +12,7 @@ export function FormulariQuiEts({ lliures }: { lliures: Lliure[] }) {
   return (
     <form action={accio} className="flex flex-col gap-3">
       <fieldset className="grid grid-cols-2 gap-3">
-        <legend className="sr-only">Tria el teu nom</legend>
+        <legend className="sr-only">Tria es teu nom</legend>
         {lliures.map((p) => (
           <label
             key={p.id}

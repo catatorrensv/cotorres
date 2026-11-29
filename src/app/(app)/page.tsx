@@ -57,10 +57,10 @@ export default async function IniciPage() {
         <div className="relative">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-groc-300">Propera cotorrada</p>
           {!proper ? (
-            <p className="mt-4 font-display text-2xl">L&apos;any de cotorrades s&apos;ha acabat. Quin any.</p>
+            <p className="mt-4 font-display text-2xl">S&apos;any de cotorrades s&apos;ha acabat. Quin any.</p>
           ) : persones.length === 0 ? (
             <p className="mt-4 font-display text-2xl leading-snug">
-              Falta el sorteig per saber qui organitza el pla {deMes(proper.mes)}.
+              Falta es sorteig per saber qui organitza es pla {deMes(proper.mes)}.
             </p>
           ) : (
             <Link href={`/pla/${proper.mes}`} className="mt-4 flex flex-col gap-5">
@@ -107,7 +107,7 @@ export default async function IniciPage() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="font-medium">
-                Et toca el pla {deMes(elMeu.mes)}
+                Et toca es pla {deMes(elMeu.mes)}
                 {elMeu.tipus === "parella" ? " (en parella)" : ""}
               </p>
               <p className="text-sm text-stone-500">

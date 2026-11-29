@@ -139,7 +139,7 @@ begin;
   -- Data fora del mes → error.
   select pg_temp.esperar_error(format(
     $$select public.desar_pla(6::smallint, 'Ceràmica', null, %L::timestamptz, null, null, null, 30)$$,
-    make_timestamptz(extract(year from now())::int + 1, 7, 2, 18, 0, 0, 'Europe/Madrid')), 'dins del teu mes');
+    make_timestamptz(extract(year from now())::int + 1, 7, 2, 18, 0, 0, 'Europe/Madrid')), 'dins es teu mes');
   -- Data dins del mes → bé.
   select public.desar_pla(6::smallint, 'Ceràmica', 'Torn i sopar',
     make_timestamptz(extract(year from now())::int + 1, 6, 28, 18, 0, 0, 'Europe/Madrid'),

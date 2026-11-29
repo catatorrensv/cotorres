@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Cotorrades",
     short_name: "Cotorrades",
-    description: "Un pla cada mes, les 8 cotorres juntes",
+    description: "Un pla cada mes, ses 8 cotorres juntes",
     lang: "ca",
     start_url: "/",
     scope: "/",

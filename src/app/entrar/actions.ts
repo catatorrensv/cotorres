@@ -34,12 +34,12 @@ export async function enviarCodi(_prev: EstatEntrar, form: FormData): Promise<Es
       return {
         pas: "correu",
         email,
-        error: "Aquest correu encara no és a la gàbia. Obre l'enllaç d'invitació que t'ha passat la Cata per WhatsApp.",
+        error: "Aquest correu encara no és a sa gàbia. Obre s'enllaç d'invitació que t'ha passat na Cata per WhatsApp.",
       };
     }
     const { data: ok } = await admin.rpc("acceptar_invitacio", { p_email: email, p_codi: invitacio });
     if (!ok) {
-      return { pas: "correu", email, error: "L'enllaç d'invitació no és vàlid. Demana-li'n un de nou a la Cata." };
+      return { pas: "correu", email, error: "S'enllaç d'invitació no és vàlid. Demana-li'n un de nou a na Cata." };
     }
   }
 
@@ -55,7 +55,7 @@ export async function enviarCodi(_prev: EstatEntrar, form: FormData): Promise<Es
       email,
       error: massa
         ? "Massa intents seguits. Espera un minut i torna-ho a provar."
-        : "No hem pogut enviar el codi. Torna-ho a provar d'aquí a una estona.",
+        : "No hem pogut enviar es codi. Torna-ho a provar d'aquí a una estona.",
     };
   }
   return { pas: "codi", email };
@@ -67,7 +67,7 @@ export async function verificarCodi(_prev: EstatEntrar, form: FormData): Promise
   const codi = String(form.get("codi") ?? "").replace(/\D/g, "");
 
   if (codi.length < 6) {
-    return { pas: "codi", email, error: "El codi té 6 xifres." };
+    return { pas: "codi", email, error: "Es codi té 6 xifres." };
   }
   const supabase = await createClient();
   const { error } = await supabase.auth.verifyOtp({ email, token: codi, type: "email" });

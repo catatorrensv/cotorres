@@ -17,7 +17,7 @@ export function FormulariEntrar({ invitacio }: { invitacio?: string }) {
         <div className="text-center">
           <p>T&apos;hem enviat un codi de 6 xifres a</p>
           <p className="font-medium">{estatCorreu.email}</p>
-          <p className="mt-2 text-sm text-stone-500">Si no el veus, mira la carpeta de correu brossa.</p>
+          <p className="mt-2 text-sm text-stone-500">Si no el veus, mira sa carpeta de correu brossa.</p>
         </div>
         <input type="hidden" name="email" value={estatCorreu.email} />
         <label className="sr-only" htmlFor="codi">Codi</label>
@@ -55,7 +55,7 @@ export function FormulariEntrar({ invitacio }: { invitacio?: string }) {
         className={`${classesInput} h-12`}
       />
       <Missatge r={estatCorreu.error ? { error: estatCorreu.error } : null} />
-      <Boto type="submit" disabled={enviant}>{enviant ? "Enviant…" : "Envia'm el codi"}</Boto>
+      <Boto type="submit" disabled={enviant}>{enviant ? "Enviant…" : "Envia'm es codi"}</Boto>
       <p className="text-center text-[13px] text-stone-500">Sense contrasenyes: t&apos;enviarem un codi per correu.</p>
     </form>
   );

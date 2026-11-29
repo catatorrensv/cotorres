@@ -13,14 +13,14 @@ export function BotoRegenerar() {
         disabled={pendent}
         className="min-h-11 text-[13px] text-stone-500 underline underline-offset-4"
         onClick={() => {
-          if (!confirm("Crear un enllaç nou? L'antic deixarà de funcionar.")) return;
+          if (!confirm("Crear un enllaç nou? S'antic deixarà de funcionar.")) return;
           start(async () => {
             const r = await regenerarToken();
             setMsg(r?.error ?? r?.ok ?? null);
           });
         }}
       >
-        He compartit l&apos;enllaç per error: crea&apos;n un de nou
+        He compartit s&apos;enllaç per error: crea&apos;n un de nou
       </button>
       {msg && <p className="mt-1 text-sm">{msg}</p>}
     </div>

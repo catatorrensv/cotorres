@@ -72,9 +72,9 @@ export function Onboarding({ nom, urlCalendari }: { nom: string; urlCalendari: s
         {pas === 0 && (
           <div className="flex flex-1 flex-col justify-center gap-4">
             <Mascota className="size-20" />
-            <h1 className="text-[38px] leading-[1.05] font-normal">Benvinguda a la gàbia, {nom}.</h1>
+            <h1 className="text-[38px] leading-[1.05] font-normal">Benvinguda a sa gàbia, {nom}.</h1>
             <p className="text-lg leading-relaxed text-stone-600">
-              Un pla cada mes, les vuit juntes, durant tot el 2027. Abans de començar, deixem l&apos;app a punt en tres passos.
+              Un pla cada mes, ses vuit juntes, durant tot es 2027. Abans de començar, deixam s&apos;app a punt en tres passos.
             </p>
           </div>
         )}
@@ -83,11 +83,11 @@ export function Onboarding({ nom, urlCalendari }: { nom: string; urlCalendari: s
           <>
             <div>
               <p className={etiqueta}>Pas 1 de 3</p>
-              <h1 className={`mt-1.5 ${titol}`}>Instal·la l&apos;app a la pantalla d&apos;inici</h1>
+              <h1 className={`mt-1.5 ${titol}`}>Instal·la s&apos;app a sa pantalla d&apos;inici</h1>
             </div>
             {instalada ? (
               <Targeta className="flex items-center gap-3">
-                <Check className="size-5 text-cotorra-600" aria-hidden /> Ja tens l&apos;app instal·lada.
+                <Check className="size-5 text-cotorra-600" aria-hidden /> Ja tens s&apos;app instal·lada.
               </Targeta>
             ) : (
               <>
@@ -106,24 +106,25 @@ export function Onboarding({ nom, urlCalendari }: { nom: string; urlCalendari: s
                         <Download className="size-4" aria-hidden /> Instal·lar Cotorrades
                       </Boto>
                     ) : (
+                      // Les opcions de menú van tal com les escriu Chrome/iOS en català estàndard.
                       <Passos passos={[
                         <>Obre aquesta pàgina amb <strong className="font-semibold">Chrome</strong>.</>,
-                        <>Toca el menú <MoreVertical className="inline size-4 align-[-3px]" aria-label="tres punts" /> a dalt a la dreta.</>,
+                        <>Toca es menú <MoreVertical className="inline size-4 align-[-3px]" aria-label="tres punts" /> a dalt a sa dreta.</>,
                         <>Tria <strong className="font-semibold">Instal·la l&apos;aplicació</strong> o <strong className="font-semibold">Afegeix a la pantalla d&apos;inici</strong>.</>,
-                        <>Obre Cotorrades des de la nova icona.</>,
+                        <>Obre Cotorrades des de sa nova icona.</>,
                       ]} />
                     )}
                   </Targeta>
                 ) : (
                   <Targeta className="flex flex-col gap-4">
                     {safariRaw !== "1" && plat === "ios" && (
-                      <Avis>A l&apos;iPhone només es pot instal·lar des de Safari. Copia l&apos;adreça i obre-la amb Safari.</Avis>
+                      <Avis>A s&apos;iPhone només es pot instal·lar des de Safari. Copia s&apos;adreça i obre-la amb Safari.</Avis>
                     )}
                     <Passos passos={[
-                      <>Toca <Share className="inline size-4 align-[-3px]" aria-label="Comparteix" /> <strong className="font-semibold">Comparteix</strong> a la barra de Safari.</>,
+                      <>Toca <Share className="inline size-4 align-[-3px]" aria-label="Comparteix" /> <strong className="font-semibold">Comparteix</strong> a sa barra de Safari.</>,
                       <>Tria <strong className="font-semibold">Afegeix a la pantalla d&apos;inici</strong> <SquarePlus className="inline size-4 align-[-3px]" aria-hidden />.</>,
                       <>Toca <strong className="font-semibold">Afegeix</strong>.</>,
-                      <>Obre Cotorrades des de la nova icona i torna a entrar amb el correu i el codi (només aquest cop).</>,
+                      <>Obre Cotorrades des de sa nova icona i torna a entrar amb es correu i es codi (només aquest cop).</>,
                     ]} />
                   </Targeta>
                 )}
@@ -141,15 +142,15 @@ export function Onboarding({ nom, urlCalendari }: { nom: string; urlCalendari: s
             <Targeta className="flex flex-col gap-4 leading-relaxed text-stone-700">
               <Bell className="size-6 text-cotorra-700" strokeWidth={1.6} aria-hidden />
               <p>
-                L&apos;app t&apos;avisarà quan algú publiqui una pista, quan s&apos;acosti una cotorrada i quan toqui votar.
+                S&apos;app t&apos;avisarà quan algú publiqui una pista, quan s&apos;acosti una cotorrada i quan toqui votar.
               </p>
               <p>
-                Els avisos arriben al <strong className="font-semibold">gener</strong>: quan estiguin a punt, l&apos;app te&apos;ls
+                Es avisos arriben dins <strong className="font-semibold">gener</strong>: quan estiguin a punt, s&apos;app te&apos;ls
                 demanarà i només hauràs d&apos;acceptar.
               </p>
               {plataforma === "ios" && (
                 <p className="border-t border-stone-100 pt-4 text-sm text-stone-500">
-                  A l&apos;iPhone només funcionen si l&apos;app està instal·lada a la pantalla d&apos;inici i tens iOS 16.4 o posterior.
+                  A s&apos;iPhone només funcionen si s&apos;app està instal·lada a sa pantalla d&apos;inici i tens iOS 16.4 o posterior.
                 </p>
               )}
             </Targeta>
@@ -160,7 +161,7 @@ export function Onboarding({ nom, urlCalendari }: { nom: string; urlCalendari: s
           <>
             <div>
               <p className={etiqueta}>Pas 3 de 3</p>
-              <h1 className={`mt-1.5 ${titol}`}>Tots els plans al teu calendari</h1>
+              <h1 className={`mt-1.5 ${titol}`}>Tots es plans an es teu calendari</h1>
               <p className="mt-2 text-stone-600">Subscriu-t&apos;hi un cop i cada pla nou, o canvi de data, hi apareixerà sol.</p>
             </div>
             <Targeta>{urlCalendari && <SubscripcioCalendari url={urlCalendari} />}</Targeta>
@@ -172,7 +173,7 @@ export function Onboarding({ nom, urlCalendari }: { nom: string; urlCalendari: s
             <Mascota className="size-20" />
             <h1 className="text-[38px] leading-[1.05] font-normal">Tot a punt.</h1>
             <p className="text-lg leading-relaxed text-stone-600">
-              Si mai ho necessites, ho tens tot al teu perfil. Que comenci la temporada.
+              Si mai ho necessites, ho tens tot an es teu perfil. Que comenci sa temporada.
             </p>
           </div>
         )}
@@ -180,10 +181,10 @@ export function Onboarding({ nom, urlCalendari }: { nom: string; urlCalendari: s
 
       <div className="flex flex-col gap-1">
         {pas < PASSOS.length - 1 ? (
-          <Boto type="button" onClick={seguent}>{pas === 0 ? "Comencem" : "Següent"}</Boto>
+          <Boto type="button" onClick={seguent}>{pas === 0 ? "Començam" : "Següent"}</Boto>
         ) : (
           <Boto type="button" onClick={async () => { await marcarOnboarding(); router.push("/"); }}>
-            Entrar a l&apos;app
+            Entrar a s&apos;app
           </Boto>
         )}
         {pas > 0 && pas < PASSOS.length - 1 && (

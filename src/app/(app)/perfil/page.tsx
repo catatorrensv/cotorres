@@ -35,20 +35,20 @@ export default async function PerfilPage() {
 
       {token && (
         <Targeta className="flex flex-col gap-4">
-          <Seccio etiqueta="Calendari">Els plans al teu calendari</Seccio>
+          <Seccio etiqueta="Calendari">Es plans an es teu calendari</Seccio>
           <SubscripcioCalendari url={await urlCalendari(token.token)} />
           <BotoRegenerar />
         </Targeta>
       )}
 
       <nav className="divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200/80 bg-white">
-        <Fila href="/benvinguda" Icona={Smartphone} text="Com instal·lar l'app" />
-        <Fila href="/normes" Icona={ScrollText} text="Normes del joc" />
+        <Fila href="/benvinguda" Icona={Smartphone} text="Com instal·lar s'app" />
+        <Fila href="/normes" Icona={ScrollText} text="Normes des joc" />
         {perfil.is_admin && <Fila href="/admin" Icona={Crown} text="Panell d'administració" />}
       </nav>
 
       <form action="/sortir" method="post" className="text-center">
-        <button className="min-h-11 text-sm text-stone-500 underline-offset-4 hover:underline">Tancar la sessió</button>
+        <button className="min-h-11 text-sm text-stone-500 underline-offset-4 hover:underline">Tancar sa sessió</button>
       </form>
     </div>
   );

@@ -38,7 +38,7 @@ export function EditorPla({ pla, restantBloc, esAdmin }: Props) {
       : null;
   const costNum = Number(cost.replace(",", "."));
   const avisCost = cost && costNum > restantBloc
-    ? `Aquest pla (${euros(costNum)}) supera el que queda al bloc (${euros(Math.max(0, restantBloc))} per persona).`
+    ? `Aquest pla (${euros(costNum)}) supera allò que queda an es bloc (${euros(Math.max(0, restantBloc))} per persona).`
     : null;
   const avisAnunci = pla.inici && !esAdmin ? errorAnunci(new Date(pla.inici), new Date(ara)) : null;
 
@@ -60,20 +60,20 @@ export function EditorPla({ pla, restantBloc, esAdmin }: Props) {
       {!anunciat && (
         <Targeta>
           <h2 className="text-xl font-normal">Pista misteriosa</h2>
-          <p className="mt-1 text-sm text-stone-500">Opcional. Les altres la veuran abans que anunciïs el pla.</p>
+          <p className="mt-1 text-sm text-stone-500">Opcional. Ses altres la veuran abans que anunciïs es pla.</p>
           <form key={`pista-${pla.updated_at}`} action={accioPista} className="mt-3 flex flex-col gap-3">
             <input type="hidden" name="slot" value={pla.slot_id} />
             <Camp etiqueta="Pista" name="pista" defaultValue={pla.pista ?? ""} maxLength={500} placeholder="Porta roba que es pugui embrutar…" />
             <Missatge r={rPista} />
             <Boto type="submit" variant="secundari" disabled={publicant}>
-              {pla.pista ? "Actualitzar la pista" : "Publicar la pista"}
+              {pla.pista ? "Actualitzar sa pista" : "Publicar sa pista"}
             </Boto>
           </form>
         </Targeta>
       )}
 
       <Targeta>
-        <h2 className="text-xl font-normal">{anunciat ? "Editar el pla" : "El teu pla"}</h2>
+        <h2 className="text-xl font-normal">{anunciat ? "Editar es pla" : "Es teu pla"}</h2>
         {!anunciat && (
           <p className="mt-1 text-sm text-stone-500">Només tu el veus fins que l&apos;anunciïs.</p>
         )}
@@ -82,10 +82,10 @@ export function EditorPla({ pla, restantBloc, esAdmin }: Props) {
           <input type="hidden" name="slot" value={pla.slot_id} />
           <Camp etiqueta="Títol" name="titol" defaultValue={pla.titol ?? ""} maxLength={120} required placeholder="Tast de vins" />
           <CampText etiqueta="Descripció" name="descripcio" defaultValue={pla.descripcio ?? ""} maxLength={4000}
-            placeholder="Què farem, què cal portar, i on anirem després a fer la xerradeta…" />
+            placeholder="Què farem, què cal portar, i on anirem després a fer sa xerradeta…" />
           <Camp etiqueta="Dia i hora d'inici" name="inici" type="datetime-local" value={inici}
             onChange={(e) => setInici(e.target.value)} min={esAdmin ? undefined : min} max={esAdmin ? undefined : max}
-            ajuda={anunciat ? "Un cop anunciat, només es pot moure 7 dies amunt o avall." : "Qualsevol dia del teu mes."} />
+            ajuda={anunciat ? "Un cop anunciat, només es pot moure 7 dies amunt o avall." : "Qualsevol dia des teu mes."} />
           {avisData && <Avis>{avisData}</Avis>}
           <Camp etiqueta="Hora aproximada de final" name="final_aprox" type="datetime-local"
             defaultValue={pla.final_aprox ? dateAMadrid(new Date(pla.final_aprox)) : ""}
@@ -104,34 +104,34 @@ export function EditorPla({ pla, restantBloc, esAdmin }: Props) {
 
       {!anunciat && pla.plan_id && (
         <Targeta className="border-cotorra-200 bg-cotorra-50">
-          <h2 className="text-xl font-normal">Anunciar el pla</h2>
+          <h2 className="text-xl font-normal">Anunciar es pla</h2>
           <p className="mt-1 text-sm text-stone-600">
-            Quan l&apos;anunciïs, totes el veuran i la data quedarà fixada (només es podrà moure ±7 dies).
+            Quan l&apos;anunciïs, totes el veuran i sa data quedarà fixada (només es podrà moure ±7 dies).
             Cal fer-ho com a mínim 7 dies abans.
           </p>
           <form
             action={accioAnunci}
             className="mt-3 flex flex-col gap-3"
             onSubmit={(e) => {
-              if (!confirm("Segur que vols anunciar el pla? Totes el veuran.")) e.preventDefault();
+              if (!confirm("Segur que vols anunciar es pla? Totes el veuran.")) e.preventDefault();
             }}
           >
             <input type="hidden" name="slot" value={pla.slot_id} />
-            {!pla.titol || !pla.inici ? <Avis>Primer desa el pla amb un títol i una data.</Avis> : avisAnunci && <Avis>{avisAnunci}</Avis>}
+            {!pla.titol || !pla.inici ? <Avis>Primer desa es pla amb un títol i una data.</Avis> : avisAnunci && <Avis>{avisAnunci}</Avis>}
             {rAnunci?.error && <Missatge r={rAnunci} />}
-            <Boto type="submit" disabled={anunciant || !pla.titol || !pla.inici}>Anunciar el pla</Boto>
+            <Boto type="submit" disabled={anunciant || !pla.titol || !pla.inici}>Anunciar es pla</Boto>
           </form>
         </Targeta>
       )}
 
       {pla.estat === "fet" && (
         <Targeta>
-          <h2 className="text-xl font-normal">Després del pla</h2>
+          <h2 className="text-xl font-normal">Després des pla</h2>
           <form key={`res-${pla.updated_at}`} action={accioResultat} className="mt-3 flex flex-col gap-3">
             <input type="hidden" name="slot" value={pla.slot_id} />
             <Camp etiqueta="Cost real per persona (€)" name="cost_real" inputMode="decimal" defaultValue={pla.cost_real != null ? Number(pla.cost_real) : ""} />
             <Camp etiqueta="Hores totals juntes" name="hores_juntes" inputMode="decimal" defaultValue={pla.hores_juntes != null ? Number(pla.hores_juntes) : ""}
-              ajuda="Des que vau quedar fins que l'última va marxar." />
+              ajuda="Des que vau quedar fins que sa darrera va partir." />
             <Missatge r={rResultat} />
             <Boto type="submit" variant="secundari" disabled={desantResultat}>Desar</Boto>
           </form>

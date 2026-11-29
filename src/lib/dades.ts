@@ -26,7 +26,7 @@ export const getAny = cache(async () => {
     plans: plans ?? [],
     perfils: perfils ?? [],
     perfil: (id: string) => perId.get(id),
-    /** "la Marta" o "la Marta i l'Espe" */
+    /** "na Marta" o "na Marta i n'Espe" */
     organitzadores: (pla: PlaVista) => iNoms(pla.organitzadores.map((id) => perId.get(id)?.nom ?? "?")),
   };
 });

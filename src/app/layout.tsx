@@ -8,7 +8,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] 
 
 export const metadata: Metadata = {
   title: { default: "Cotorrades", template: "%s · Cotorrades" },
-  description: "Un pla cada mes, les 8 cotorres juntes.",
+  description: "Un pla cada mes, ses 8 cotorres juntes.",
   applicationName: "Cotorrades",
   appleWebApp: { capable: true, title: "Cotorrades", statusBarStyle: "default" },
   icons: {

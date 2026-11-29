@@ -32,7 +32,7 @@ export function PujarAvatar({ perfil }: { perfil: { id: string; nom: string; ava
       setEstat(r?.error ?? r?.ok ?? null);
       router.refresh();
     } catch {
-      setEstat("No s'ha pogut pujar la foto. Prova amb una altra.");
+      setEstat("No s'ha pogut pujar sa foto. Prova amb una altra.");
     } finally {
       setPujant(false);
       e.target.value = "";
@@ -46,7 +46,7 @@ export function PujarAvatar({ perfil }: { perfil: { id: string; nom: string; ava
         onClick={() => input.current?.click()}
         disabled={pujant}
         className="relative rounded-full transition active:scale-95"
-        aria-label="Canviar la foto de perfil"
+        aria-label="Canviar sa foto de perfil"
       >
         <Avatar nom={perfil.nom} path={perfil.avatar_path} ordre={perfil.ordre} className="size-24 text-4xl" anell="ring-crema" />
         <span className="absolute right-0.5 bottom-0.5 grid size-8 place-items-center rounded-full bg-tinta text-white ring-3 ring-crema" aria-hidden>

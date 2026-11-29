@@ -13,9 +13,9 @@ const NORMES: { titol: string; text: React.ReactNode; app?: string }[] = [
     titol: "Un pla cada mes",
     text: (
       <>
-        De gener a agost organitza una cotorra sola (ordre per sorteig el 31 de desembre). De setembre a
+        De gener a agost organitza una cotorra sola (ordre per sorteig es 31 de desembre). De setembre a
         desembre organitza una parella (parelles i mesos per sorteig a finals d&apos;agost). Així, totes
-        organitzem exactament 2 plans.
+        organitzam exactament 2 plans.
       </>
     ),
   },
@@ -23,17 +23,17 @@ const NORMES: { titol: string; text: React.ReactNode; app?: string }[] = [
     titol: "Pressupost",
     text: (
       <>
-        100 € per persona per cada bloc de 3 plans: gen–mar, abr–jun, jul–set i oct–des (400 € l&apos;any).
-        Si un pla és car, els següents del bloc s&apos;han d&apos;ajustar al que queda. El cost ho inclou tot.
+        100 € per persona per cada bloc de 3 plans: gen–mar, abr–jun, jul–set i oct–des (400 € s&apos;any).
+        Si un pla és car, es següents des bloc s&apos;han d&apos;ajustar a allò que queda. Es cost ho inclou tot.
       </>
     ),
-    app: "L'app t'avisa si un pla supera el que queda al bloc.",
+    app: "S'app t'avisa si un pla supera allò que queda an es bloc.",
   },
   {
     titol: "Temps juntes",
     text: (
       <>
-        Encara que l&apos;activitat duri una hora, el pla s&apos;ha de poder allargar per passar una estona
+        Encara que s&apos;activitat duri una hora, es pla s&apos;ha de poder allargar per passar una estona
         juntes: un sopar, un berenar, una copa…
       </>
     ),
@@ -42,28 +42,28 @@ const NORMES: { titol: string; text: React.ReactNode; app?: string }[] = [
     titol: "Anunci amb antelació",
     text: (
       <>
-        L&apos;organitzadora tria qualsevol dia del seu mes i ha d&apos;anunciar el pla com a mínim{" "}
+        S&apos;organitzadora tria qualsevol dia des seu mes i ha d&apos;anunciar es pla com a mínim{" "}
         <strong>7 dies abans</strong>. Abans pot publicar una pista misteriosa per fer-nos patir.
       </>
     ),
-    app: "L'app no deixa anunciar un pla amb menys de 7 dies.",
+    app: "S'app no deixa anunciar un pla amb menys de 7 dies.",
   },
   {
     titol: "Flexibilitat de data",
     text: (
       <>
-        Un cop anunciat, el pla només es pot moure com a màxim <strong>7 dies endavant o enrere</strong>{" "}
-        respecte de la data anunciada.
+        Un cop anunciat, es pla només es pot moure com a màxim <strong>7 dies endavant o enrere</strong>{" "}
+        respecte de sa data anunciada.
       </>
     ),
-    app: "L'app no deixa moure'l més enllà.",
+    app: "S'app no deixa moure'l més enllà.",
   },
   {
     titol: "Comodí",
     text: (
       <>
-        Cada cotorra té 1 comodí a l&apos;any per intercanviar el seu mes individual (gener–agost) amb el
-        d&apos;una altra. L&apos;altra l&apos;ha d&apos;acceptar a l&apos;app.
+        Cada cotorra té 1 comodí a s&apos;any per intercanviar es seu mes individual (gener–agost) amb es
+        d&apos;una altra. S&apos;altra l&apos;ha d&apos;acceptar a s&apos;app.
       </>
     ),
   },
@@ -71,9 +71,9 @@ const NORMES: { titol: string; text: React.ReactNode; app?: string }[] = [
     titol: "Puntuació",
     text: (
       <>
-        Després de cada pla, les que hi han anat el puntuen de l&apos;1 al 10 en 5 criteris: originalitat,
-        temps de qualitat juntes, organització, relació qualitat-preu i factor record. Ningú puntua els seus
-        propis plans, i qui no hi ha pogut anar no vota. Els vots són secrets fins que han votat totes (o
+        Després de cada pla, ses que hi han anat el puntuen d&apos;1 a 10 en 5 criteris: originalitat,
+        temps de qualitat juntes, organització, relació qualitat-preu i factor record. Ningú puntua es seus
+        propis plans, i qui no hi ha pogut anar no vota. Es vots són secrets fins que han votat totes (o
         passen 7 dies).
       </>
     ),
@@ -82,11 +82,11 @@ const NORMES: { titol: string; text: React.ReactNode; app?: string }[] = [
     titol: "Premis",
     text: (
       <>
-        La nota anual de cada una és la mitjana dels seus 2 plans (el de parella compta igual per a les
+        Sa nota anual de cada una és sa mitjana des seus 2 plans (es de parella compta igual per a ses
         dues). En cas d&apos;empat guanya qui tingui més nota en &quot;temps de qualitat juntes&quot;.
         <br />
-        La <strong>Cotorra d&apos;Or</strong> per a la guanyadora, la <strong>Cotorra de Plata</strong> per a la
-        millor parella i, de <strong>penyora</strong>, la darrera convida a berenar la guanyadora.
+        Sa <strong>Cotorra d&apos;Or</strong> per a sa guanyadora, sa <strong>Cotorra de Plata</strong> per a sa
+        millor parella i, de <strong>penyora</strong>, sa darrera convida a berenar sa guanyadora.
       </>
     ),
   },
@@ -96,8 +96,8 @@ export default function NormesPage() {
   return (
     <div className="flex flex-col gap-6">
       <header className="pt-2">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">Les regles de la gàbia</p>
-        <h1 className="mt-1.5 text-[34px] leading-tight font-normal">Normes del joc</h1>
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">Ses regles de sa gàbia</p>
+        <h1 className="mt-1.5 text-[34px] leading-tight font-normal">Normes des joc</h1>
       </header>
       <ol className="divide-y divide-stone-100 rounded-2xl border border-stone-200/80 bg-white">
         {NORMES.map((n, i) => (

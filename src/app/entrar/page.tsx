@@ -14,7 +14,7 @@ export default async function EntrarPage({ searchParams }: PageProps<"/entrar">)
         <Mascota className="size-20" />
         <h1 className="mt-5 text-[40px] leading-none font-normal">Cotorrades</h1>
         <p className="mt-3 text-stone-500">
-          {codi ? "T'han convidat a la gàbia. Benvinguda." : "Un pla cada mes, les vuit juntes."}
+          {codi ? "T'han convidat a sa gàbia. Benvinguda." : "Un pla cada mes, ses vuit juntes."}
         </p>
       </div>
       <FormulariEntrar invitacio={codi} />

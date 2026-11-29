@@ -287,11 +287,11 @@
       // l'usuària escriu el codi dins l'app en lloc de clicar l'enllaç.
       "template": {
         "magic_link": {
-          "subject": "El teu codi per entrar a Cotorrades",
+          "subject": "Es teu codi per entrar a Cotorrades",
           "content_path": "./supabase/templates/codi.html"
         },
         "confirmation": {
-          "subject": "El teu codi per entrar a Cotorrades",
+          "subject": "Es teu codi per entrar a Cotorrades",
           "content_path": "./supabase/templates/codi.html"
         }
       },
