@@ -11,7 +11,7 @@ export function BotoRegenerar() {
       <button
         type="button"
         disabled={pendent}
-        className="text-sm text-tinta/60 underline"
+        className="min-h-11 text-[13px] text-stone-500 underline underline-offset-4"
         onClick={() => {
           if (!confirm("Crear un enllaç nou? L'antic deixarà de funcionar.")) return;
           start(async () => {

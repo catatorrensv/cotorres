@@ -2,10 +2,10 @@
 
 import { useMemo } from "react";
 
-const COLORS = ["#2db55d", "#ffc93c", "#ff6b57", "#8edc8a", "#ff8a7a", "#1e8e4a"];
+const COLORS = ["#2e8a57", "#e9b949", "#e07a63", "#a9cdb5", "#f2d27a", "#1c5a3c"];
 
 /** Pluja de confeti (només decorativa). */
-export function Confeti({ quantitat = 70 }: { quantitat?: number }) {
+export function Confeti({ quantitat = 50 }: { quantitat?: number }) {
   const peces = useMemo(
     () =>
       Array.from({ length: quantitat }, (_, i) => ({

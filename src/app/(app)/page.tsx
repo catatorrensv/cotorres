@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ChevronRight, PenLine } from "lucide-react";
 import { Avatars } from "@/components/Avatar";
 import { CompteEnrere } from "@/components/CompteEnrere";
 import { Mascota } from "@/components/Mascota";
-import { Targeta } from "@/components/ui/Targeta";
+import { Seccio, Targeta } from "@/components/ui/Targeta";
 import { getAny, properPla } from "@/lib/dades";
 import { blocDeMes, estatBloc, PRESSUPOST_PER_BLOC } from "@/lib/regles/normes";
 import { MESOS, deMes, formatData, formatHora, partsMadrid } from "@/lib/regles/temps";
 import { getCotorra } from "@/lib/sessio";
 import { euros, majuscula } from "@/lib/text";
 
-/** Pantalla d'inici: compte enrere, el teu proper pla i la guardiola. */
+/** Pantalla d'inici: la propera cotorrada, el teu pla i la guardiola. */
 export default async function IniciPage() {
   const { jo, plans, perfil, organitzadores } = await getAny();
   if (!jo.onboarded_at) redirect("/benvinguda");
@@ -28,99 +29,117 @@ export default async function IniciPage() {
   const proper = properPla(plans);
   const persones = proper ? proper.organitzadores.map((id) => perfil(id)).filter((x) => !!x) : [];
   const elMeu = plans.find((p) => p.es_meva && !p.anunciat_at);
-  const ara = partsMadrid(new Date());
+  const avui = new Date();
+  const ara = partsMadrid(avui);
   const blocActual = ara.any < 2027 ? 1 : ara.any > 2027 ? 4 : blocDeMes(ara.mes);
   const guardiola = estatBloc(plans, blocActual);
+  const percent = Math.min(100, (guardiola.gastat / PRESSUPOST_PER_BLOC) * 100);
 
   return (
-    <div className="flex flex-col gap-4">
-      <header className="flex items-center gap-3">
-        <Mascota className="size-14" />
+    <div className="flex flex-col gap-6">
+      <header className="flex items-start justify-between gap-4 pt-2">
         <div>
-          <p className="text-sm text-tinta/70">Piu piu!</p>
-          <h1 className="text-2xl font-semibold text-cotorra-700">Hola, {jo.nom}!</h1>
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">
+            {majuscula(formatData(avui))}
+          </p>
+          <h1 className="mt-1.5 text-[34px] leading-tight font-normal">Hola, {jo.nom}</h1>
         </div>
+        <Mascota className="size-12 shrink-0" />
       </header>
 
-      <Targeta className="animate-apareix bg-gradient-to-br from-cotorra-100 to-groc-100">
-        <p className="text-sm font-bold uppercase tracking-wide text-cotorra-800">Propera cotorrada</p>
-        {!proper ? (
-          <p className="mt-2">L&apos;any de cotorrades s&apos;ha acabat. Quin any! 🏆</p>
-        ) : persones.length === 0 ? (
-          <p className="mt-2">Falta el sorteig per saber qui organitza {deMes(proper.mes)}! 🎲</p>
-        ) : (
-          <Link href={`/pla/${proper.mes}`} className="mt-2 flex flex-col gap-3">
-            <div className="flex items-center gap-3">
-              <Avatars persones={persones} className="size-11 text-lg" />
-              <p className="text-sm">
-                <span className="capitalize font-semibold">{MESOS[proper.mes - 1]}</span> · organitza{" "}
-                {organitzadores(proper)}
-              </p>
-            </div>
-            {proper.titol && proper.anunciat_at ? (
-              <>
-                <p className="font-display text-2xl font-semibold text-cotorra-800">{proper.titol}</p>
-                {proper.inici && (
-                  <>
-                    <p>
-                      {majuscula(formatData(new Date(proper.inici)))} · {formatHora(new Date(proper.inici))}
-                    </p>
-                    <CompteEnrere fins={proper.inici} />
-                  </>
-                )}
-              </>
-            ) : proper.pista ? (
-              <p className="font-display text-2xl text-cotorra-800">🔮 {proper.pista}</p>
-            ) : (
-              <p className="text-tinta/70">Encara és un misteri… 🤫</p>
-            )}
-          </Link>
-        )}
-      </Targeta>
+      {/* Protagonista: la propera cotorrada. */}
+      <section
+        className="animate-apareix relative overflow-hidden rounded-3xl bg-cotorra-900 p-6 text-white shadow-[0_12px_32px_-12px_rgb(15_51_35/0.5)]"
+        aria-label="Propera cotorrada"
+      >
+        <div aria-hidden className="pointer-events-none absolute -top-24 -right-16 size-64 rounded-full bg-cotorra-500/25 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-20 -left-10 size-48 rounded-full bg-groc-400/10 blur-3xl" />
+        <div className="relative">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-groc-300">Propera cotorrada</p>
+          {!proper ? (
+            <p className="mt-4 font-display text-2xl">L&apos;any de cotorrades s&apos;ha acabat. Quin any.</p>
+          ) : persones.length === 0 ? (
+            <p className="mt-4 font-display text-2xl leading-snug">
+              Falta el sorteig per saber qui organitza el pla {deMes(proper.mes)}.
+            </p>
+          ) : (
+            <Link href={`/pla/${proper.mes}`} className="mt-4 flex flex-col gap-5">
+              <div className="flex items-center gap-3">
+                <Avatars persones={persones} className="size-9 text-sm" anell="ring-cotorra-900" />
+                <p className="text-sm text-white/75">
+                  {majuscula(MESOS[proper.mes - 1])} · organitza {organitzadores(proper)}
+                </p>
+              </div>
+              {proper.titol && proper.anunciat_at ? (
+                <>
+                  <div>
+                    <p className="font-display text-[30px] leading-[1.1] font-normal">{proper.titol}</p>
+                    {proper.inici && (
+                      <p className="mt-2 text-sm text-white/70">
+                        {majuscula(formatData(new Date(proper.inici)))} · {formatHora(new Date(proper.inici))}
+                      </p>
+                    )}
+                  </div>
+                  {proper.inici && (
+                    <div className="border-t border-white/15 pt-5">
+                      <CompteEnrere fins={proper.inici} clar />
+                    </div>
+                  )}
+                </>
+              ) : proper.pista ? (
+                <div>
+                  <p className="text-xs uppercase tracking-[0.12em] text-white/50">Pista</p>
+                  <p className="mt-1 font-display text-[26px] leading-snug italic">«{proper.pista}»</p>
+                </div>
+              ) : (
+                <p className="font-display text-[26px] leading-snug italic text-white/85">Encara és un misteri.</p>
+              )}
+            </Link>
+          )}
+        </div>
+      </section>
 
       {elMeu && (
-        <Link href={`/pla/${elMeu.mes}`}>
-          <Targeta className="flex items-center gap-3 bg-groc-100 ring-groc-400">
-            <span className="text-3xl" aria-hidden>📝</span>
-            <div>
-              <p className="font-semibold">
-                Et toca organitzar el pla {deMes(elMeu.mes)}{elMeu.tipus === "parella" ? " (en parella)" : ""}!
+        <Link href={`/pla/${elMeu.mes}`} className="group">
+          <Targeta className="flex items-center gap-4 transition-colors group-hover:bg-stone-50">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-groc-100 text-groc-700">
+              <PenLine className="size-[18px]" aria-hidden />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-medium">
+                Et toca el pla {deMes(elMeu.mes)}
+                {elMeu.tipus === "parella" ? " (en parella)" : ""}
               </p>
-              <p className="text-sm text-tinta/70">
-                {elMeu.titol ? "Tens un esborrany. Recorda anunciar-lo 7 dies abans." : "Prepara'l i anuncia'l com a mínim 7 dies abans."}
+              <p className="text-sm text-stone-500">
+                {elMeu.titol ? "Tens un esborrany. Anuncia'l com a mínim 7 dies abans." : "Prepara'l i anuncia'l com a mínim 7 dies abans."}
               </p>
             </div>
+            <ChevronRight className="size-5 text-stone-400" aria-hidden />
           </Targeta>
         </Link>
       )}
 
-      <Targeta>
+      <Targeta className="flex flex-col gap-4">
+        <Seccio etiqueta={`Guardiola · ${MESOS[(blocActual - 1) * 3].slice(0, 3)}–${MESOS[(blocActual - 1) * 3 + 2].slice(0, 3)}`} />
         <div className="flex items-baseline justify-between">
-          <h2 className="text-lg font-semibold">🐷 Guardiola del bloc</h2>
-          <span className="text-sm text-tinta/60 capitalize">
-            {MESOS[(blocActual - 1) * 3].slice(0, 3)}–{MESOS[(blocActual - 1) * 3 + 2].slice(0, 3)}
-          </span>
+          <p>
+            <span className="font-display text-4xl font-light tabular-nums">{euros(Math.max(0, guardiola.restant))}</span>
+            <span className="ml-2 text-sm text-stone-500">disponibles per persona</span>
+          </p>
         </div>
-        <div className="mt-3 h-3 overflow-hidden rounded-full bg-black/5">
-          <div
-            className={`h-full rounded-full ${guardiola.restant < 0 ? "bg-coral-400" : "bg-cotorra-500"}`}
-            style={{ width: `${Math.min(100, (guardiola.gastat / PRESSUPOST_PER_BLOC) * 100)}%` }}
-          />
+        <div>
+          <div className="h-1.5 overflow-hidden rounded-full bg-stone-100">
+            <div
+              className={`h-full rounded-full ${guardiola.restant < 0 ? "bg-coral-400" : "bg-cotorra-600"}`}
+              style={{ width: `${percent}%` }}
+            />
+          </div>
+          <p className="mt-2 flex justify-between text-xs text-stone-500 tabular-nums">
+            <span>Gastat {euros(guardiola.gastat)}</span>
+            <span>Pressupost {euros(PRESSUPOST_PER_BLOC)}</span>
+          </p>
         </div>
-        <p className="mt-2 text-sm">
-          Gastat <strong>{euros(guardiola.gastat)}</strong> de {euros(PRESSUPOST_PER_BLOC)} per persona · queden{" "}
-          <strong>{euros(Math.max(0, guardiola.restant))}</strong>
-        </p>
       </Targeta>
-
-      <div className="grid grid-cols-2 gap-3">
-        <Link href="/calendari" className="rounded-3xl bg-white p-4 text-center font-semibold shadow-sm ring-1 ring-black/5">
-          <span className="block text-3xl" aria-hidden>📅</span>Calendari
-        </Link>
-        <Link href="/normes" className="rounded-3xl bg-white p-4 text-center font-semibold shadow-sm ring-1 ring-black/5">
-          <span className="block text-3xl" aria-hidden>📜</span>Normes
-        </Link>
-      </div>
     </div>
   );
 }

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronRight, Crown, ScrollText, Smartphone, type LucideIcon } from "lucide-react";
 import { PujarAvatar } from "@/components/perfil/PujarAvatar";
 import { SubscripcioCalendari } from "@/components/perfil/SubscripcioCalendari";
-import { Targeta } from "@/components/ui/Targeta";
+import { Seccio, Targeta } from "@/components/ui/Targeta";
 import { urlCalendari } from "@/lib/origen";
 import { getCotorra } from "@/lib/sessio";
 import { BotoRegenerar } from "./BotoRegenerar";
@@ -15,11 +16,17 @@ export default async function PerfilPage() {
   const { data: token } = await supabase.from("calendar_tokens").select("token").maybeSingle();
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-col items-center gap-1 pt-2">
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col items-center gap-3 pt-4 text-center">
         <PujarAvatar perfil={perfil} />
-        <h1 className="text-3xl font-semibold text-cotorra-700">{perfil.nom}</h1>
-        {perfil.is_admin && <p className="text-sm font-bold text-groc-600">👑 Administradora</p>}
+        <div>
+          <h1 className="text-[30px] leading-tight font-normal">{perfil.nom}</h1>
+          {perfil.is_admin && (
+            <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-groc-700">
+              <Crown className="size-3.5" aria-hidden /> Administradora
+            </p>
+          )}
+        </div>
       </div>
 
       <Targeta>
@@ -27,22 +34,32 @@ export default async function PerfilPage() {
       </Targeta>
 
       {token && (
-        <Targeta className="flex flex-col gap-3">
-          <h2 className="text-xl font-semibold">📅 Els plans al teu calendari</h2>
+        <Targeta className="flex flex-col gap-4">
+          <Seccio etiqueta="Calendari">Els plans al teu calendari</Seccio>
           <SubscripcioCalendari url={await urlCalendari(token.token)} />
           <BotoRegenerar />
         </Targeta>
       )}
 
-      <Targeta className="flex flex-col gap-2">
-        <Link href="/benvinguda" className="font-semibold text-cotorra-700">📲 Com instal·lar l&apos;app</Link>
-        <Link href="/normes" className="font-semibold text-cotorra-700">📜 Normes del joc</Link>
-        {perfil.is_admin && <Link href="/admin" className="font-semibold text-cotorra-700">👑 Panell d&apos;admin</Link>}
-      </Targeta>
+      <nav className="divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200/80 bg-white">
+        <Fila href="/benvinguda" Icona={Smartphone} text="Com instal·lar l'app" />
+        <Fila href="/normes" Icona={ScrollText} text="Normes del joc" />
+        {perfil.is_admin && <Fila href="/admin" Icona={Crown} text="Panell d'administració" />}
+      </nav>
 
       <form action="/sortir" method="post" className="text-center">
-        <button className="text-sm text-tinta/70 underline">Tancar la sessió</button>
+        <button className="min-h-11 text-sm text-stone-500 underline-offset-4 hover:underline">Tancar la sessió</button>
       </form>
     </div>
+  );
+}
+
+function Fila({ href, Icona, text }: { href: string; Icona: LucideIcon; text: string }) {
+  return (
+    <Link href={href} className="flex min-h-14 items-center gap-3.5 px-5 transition-colors hover:bg-stone-50">
+      <Icona className="size-[18px] text-stone-400" strokeWidth={1.8} aria-hidden />
+      <span className="flex-1 text-[15px] font-medium">{text}</span>
+      <ChevronRight className="size-4 text-stone-300" aria-hidden />
+    </Link>
   );
 }

@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Fredoka, Nunito } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 
-// Tipografies arrodonides i amables.
-const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin", "latin-ext"] });
-const fredoka = Fredoka({ variable: "--font-fredoka", subsets: ["latin", "latin-ext"] });
+// Fraunces (serif editorial i càlida) per als títols; Inter per a la interfície.
+const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin", "latin-ext"], axes: ["opsz", "SOFT"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
   title: { default: "Cotorrades", template: "%s · Cotorrades" },
-  description: "Un pla cada mes, les 8 cotorres juntes 🦜",
+  description: "Un pla cada mes, les 8 cotorres juntes.",
   applicationName: "Cotorrades",
   appleWebApp: { capable: true, title: "Cotorrades", statusBarStyle: "default" },
   icons: {
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2db55d",
+  themeColor: "#f6f4ef",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ca" className={`${nunito.variable} ${fredoka.variable} h-full antialiased`}>
+    <html lang="ca" className={`${inter.variable} ${fraunces.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Avatar } from "@/components/Avatar";
-import { Targeta } from "@/components/ui/Targeta";
+import { Seccio, Targeta } from "@/components/ui/Targeta";
 import { getAny } from "@/lib/dades";
 import { origen } from "@/lib/origen";
 import { MESOS, formatData, formatHora } from "@/lib/regles/temps";
@@ -32,23 +32,26 @@ export default async function AdminPage() {
   const anunciats = plans.filter((p) => p.anunciat_at);
 
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-3xl font-semibold text-cotorra-700">👑 Panell d&apos;admin</h1>
+    <div className="flex flex-col gap-6">
+      <header className="pt-2">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">Administració</p>
+        <h1 className="mt-1.5 text-[34px] leading-tight font-normal">Panell d&apos;admin</h1>
+      </header>
 
       <Targeta className="flex flex-col gap-3">
-        <h2 className="text-xl font-semibold">💌 Enllaç d&apos;invitació</h2>
+        <Seccio etiqueta="Invitació">Enllaç per a la gàbia</Seccio>
         <EnllacInvitacio url={`${await origen()}/entrar?invitacio=${encodeURIComponent(String(codi ?? ""))}`} />
       </Targeta>
 
       <Targeta className="flex flex-col gap-3">
-        <h2 className="text-xl font-semibold">🦜 Les cotorres ({(perfils ?? []).filter((p) => p.user_id).length}/8)</h2>
+        <Seccio etiqueta={`${(perfils ?? []).filter((p) => p.user_id).length} de 8 han entrat`}>Les cotorres</Seccio>
         <ul className="flex flex-col gap-3">
           {(perfils ?? []).map((p) => (
             <li key={p.id} className="flex items-center gap-3">
               <Avatar nom={p.nom} path={p.avatar_path} ordre={p.ordre} />
               <div className="min-w-0 flex-1">
-                <p className="font-semibold">{p.nom_complet}</p>
-                <p className="truncate text-sm text-tinta/60">{p.email ?? "Encara no ha entrat"}</p>
+                <p className="font-medium">{p.nom_complet}</p>
+                <p className="truncate text-sm text-stone-500">{p.email ?? "Encara no ha entrat"}</p>
               </div>
               {p.user_id && p.id !== jo.id && (
                 <BotoAccio
@@ -64,34 +67,34 @@ export default async function AdminPage() {
       </Targeta>
 
       <Targeta className="flex flex-col gap-3">
-        <h2 className="text-xl font-semibold">🎲 Sorteig dels mesos (gener–agost)</h2>
+        <Seccio etiqueta="Gener – agost">Sorteig dels mesos</Seccio>
         {ordre ? (
           <>
-            <p>✅ Fet el {formatData(new Date(ordre.llancat_at))} a les {formatHora(new Date(ordre.llancat_at))}.</p>
-            <Link href={`/sorteig/${ordre.id}`} className="font-semibold text-cotorra-700 underline">Tornar a veure l&apos;animació</Link>
+            <p className="text-sm text-stone-600">Fet el {formatData(new Date(ordre.llancat_at))} a les {formatHora(new Date(ordre.llancat_at))}.</p>
+            <Link href={`/sorteig/${ordre.id}`} className="text-sm font-medium text-cotorra-700 underline underline-offset-4">Tornar a veure l&apos;animació</Link>
             <BotoAccio variant="perill" text="Anul·lar el sorteig"
               confirmacio="Segur? S'esborraran les organitzadores de gener–agost i el podràs tornar a fer."
               accio={accions.resetSorteig.bind(null, "ordre_individual")} />
           </>
         ) : (
-          <BotoAccio variant="principal" text="🎲 Llançar el sorteig!"
+          <BotoAccio variant="principal" text="Llançar el sorteig"
             confirmacio="Llançar el sorteig de l'ordre? Totes veuran el resultat."
             accio={accions.llancarSorteig.bind(null, "ordre_individual")} />
         )}
       </Targeta>
 
       <Targeta className="flex flex-col gap-3">
-        <h2 className="text-xl font-semibold">👯 Sorteig de parelles (setembre–desembre)</h2>
+        <Seccio etiqueta="Setembre – desembre">Sorteig de parelles</Seccio>
         {parelles ? (
           <>
-            <p>✅ Fet el {formatData(new Date(parelles.llancat_at))} a les {formatHora(new Date(parelles.llancat_at))}.</p>
-            <Link href={`/sorteig/${parelles.id}`} className="font-semibold text-cotorra-700 underline">Tornar a veure l&apos;animació</Link>
+            <p className="text-sm text-stone-600">Fet el {formatData(new Date(parelles.llancat_at))} a les {formatHora(new Date(parelles.llancat_at))}.</p>
+            <Link href={`/sorteig/${parelles.id}`} className="text-sm font-medium text-cotorra-700 underline underline-offset-4">Tornar a veure l&apos;animació</Link>
             <BotoAccio variant="perill" text="Anul·lar el sorteig de parelles"
               confirmacio="Segur? S'esborraran les parelles i el podràs tornar a fer."
               accio={accions.resetSorteig.bind(null, "parelles")} />
           </>
         ) : (
-          <BotoAccio text="👯 Llançar el sorteig de parelles"
+          <BotoAccio text="Llançar el sorteig de parelles"
             confirmacio="Llançar el sorteig de parelles? (Toca a finals d'agost.)"
             accio={accions.llancarSorteig.bind(null, "parelles")} />
         )}
@@ -99,13 +102,13 @@ export default async function AdminPage() {
 
       {anunciats.length > 0 && (
         <Targeta className="flex flex-col gap-3">
-          <h2 className="text-xl font-semibold">🛠️ Correccions de plans</h2>
-          <p className="text-sm text-tinta/70">
+          <Seccio etiqueta="Correccions">Plans anunciats</Seccio>
+          <p className="text-sm text-stone-500">
             Des de la fitxa de cada pla pots editar-ho tot (dates, costos…) sense les restriccions de les normes.
           </p>
           {anunciats.map((p) => (
             <div key={p.slot_id} className="flex items-center gap-3">
-              <Link href={`/pla/${p.mes}`} className="flex-1 font-semibold text-cotorra-700">
+              <Link href={`/pla/${p.mes}`} className="flex-1 text-[15px] font-medium text-tinta">
                 {majuscula(MESOS[p.mes - 1])}: {p.titol}
               </Link>
               <BotoAccio petit text="Desanunciar" confirmacio="Tornar aquest pla a esborrany?"

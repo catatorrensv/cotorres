@@ -36,7 +36,7 @@ export async function desarPla(_prev: Resultat, form: FormData): Promise<Resulta
     p_cost_previst: num(form.get("cost_previst")),
   });
   if (error) return { error: error.message };
-  return fet("Desat! 🦜");
+  return fet("Desat.");
 }
 
 export async function publicarPista(_prev: Resultat, form: FormData): Promise<Resultat> {
@@ -46,14 +46,14 @@ export async function publicarPista(_prev: Resultat, form: FormData): Promise<Re
     p_pista: String(form.get("pista") ?? ""),
   });
   if (error) return { error: error.message };
-  return fet(String(form.get("pista") ?? "").trim() ? "Pista publicada 🔮" : "Pista esborrada");
+  return fet(String(form.get("pista") ?? "").trim() ? "Pista publicada." : "Pista esborrada");
 }
 
 export async function anunciarPla(_prev: Resultat, form: FormData): Promise<Resultat> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("anunciar_pla", { p_slot: Number(form.get("slot")) });
   if (error) return { error: error.message };
-  return fet("Pla anunciat! 📣 Ja el poden veure totes.");
+  return fet("Pla anunciat. Ja el poden veure totes.");
 }
 
 export async function desarResultat(_prev: Resultat, form: FormData): Promise<Resultat> {
@@ -64,5 +64,5 @@ export async function desarResultat(_prev: Resultat, form: FormData): Promise<Re
     p_hores_juntes: num(form.get("hores_juntes")),
   });
   if (error) return { error: error.message };
-  return fet("Gràcies! Apuntat 📝");
+  return fet("Apuntat. Gràcies!");
 }

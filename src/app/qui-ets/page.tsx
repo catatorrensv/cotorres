@@ -14,21 +14,21 @@ export default async function QuiEtsPage() {
   const { data: lliures } = await supabase.rpc("perfils_lliures");
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 px-6 py-10">
-      <div className="flex flex-col items-center gap-2 text-center">
-        <Mascota className="size-24" />
-        <h1 className="text-3xl font-semibold text-cotorra-700">Quina cotorra ets?</h1>
-        <p>Tria el teu nom. Només es pot triar una vegada!</p>
+    <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-8 px-6 py-12">
+      <div className="flex flex-col items-center text-center">
+        <Mascota className="size-16" />
+        <h1 className="mt-5 text-[32px] leading-tight font-normal">Quina cotorra ets?</h1>
+        <p className="mt-2 text-stone-500">Tria el teu nom. Només es pot triar una vegada.</p>
       </div>
       {lliures && lliures.length > 0 ? (
         <FormulariQuiEts lliures={lliures} />
       ) : (
-        <p className="rounded-2xl bg-coral-100 p-4 text-center">
+        <p className="rounded-xl bg-coral-50 p-4 text-center text-coral-700">
           No queda cap nom lliure. Si creus que és un error, digues-ho a la Cata.
         </p>
       )}
       <form action="/sortir" method="post" className="text-center">
-        <button className="text-sm text-tinta/70 underline">Tancar la sessió</button>
+        <button className="min-h-11 text-sm text-stone-500 underline-offset-4 hover:underline">Tancar la sessió</button>
       </form>
     </main>
   );

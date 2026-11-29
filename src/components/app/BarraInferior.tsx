@@ -2,39 +2,40 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { CalendarDays, House, ScrollText, UserRound } from "lucide-react";
 
 const ITEMS = [
-  { href: "/", text: "Inici", icona: "🏠" },
-  { href: "/calendari", text: "Calendari", icona: "📅" },
-  { href: "/normes", text: "Normes", icona: "📜" },
-  { href: "/perfil", text: "Perfil", icona: "🦜" },
+  { href: "/", text: "Inici", Icona: House },
+  { href: "/calendari", text: "Calendari", Icona: CalendarDays },
+  { href: "/normes", text: "Normes", Icona: ScrollText },
+  { href: "/perfil", text: "Perfil", Icona: UserRound },
 ] as const;
 
 /** Barra de navegació fixa a baix (amb marge per a la barra de l'iPhone). */
 export function BarraInferior() {
   const path = usePathname();
+  // Pantalles a pantalla completa (sorteig i onboarding): sense barra.
+  if (/^\/(sorteig|benvinguda)/.test(path)) return null;
   return (
     <nav
       aria-label="Navegació principal"
-      className="fixed inset-x-0 bottom-0 z-20 border-t border-black/5 bg-white/95 backdrop-blur"
+      className="fixed inset-x-0 bottom-0 z-20 border-t border-stone-200/80 bg-crema/90 backdrop-blur-md"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <ul className="mx-auto grid max-w-md grid-cols-4">
-        {ITEMS.map((it) => {
-          const actiu = it.href === "/" ? path === "/" : path.startsWith(it.href);
+        {ITEMS.map(({ href, text, Icona }) => {
+          const actiu = href === "/" ? path === "/" : path.startsWith(href);
           return (
-            <li key={it.href}>
+            <li key={href}>
               <Link
-                href={it.href}
+                href={href}
                 aria-current={actiu ? "page" : undefined}
-                className={`flex min-h-16 flex-col items-center justify-center gap-0.5 text-xs font-semibold ${
-                  actiu ? "text-cotorra-600" : "text-tinta/60"
+                className={`flex min-h-15 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors ${
+                  actiu ? "text-cotorra-800" : "text-stone-400 hover:text-stone-600"
                 }`}
               >
-                <span aria-hidden className={`text-2xl transition ${actiu ? "scale-110" : "grayscale-[0.4]"}`}>
-                  {it.icona}
-                </span>
-                {it.text}
+                <Icona className="size-[22px]" strokeWidth={actiu ? 2.1 : 1.7} aria-hidden />
+                {text}
               </Link>
             </li>
           );

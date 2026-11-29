@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowUpRight, CalendarDays, CalendarPlus, ChevronLeft, EyeOff, MapPin, Wallet, type LucideIcon } from "lucide-react";
 import { Avatars } from "@/components/Avatar";
+import { classesBoto } from "@/components/ui/Boto";
 import { EtiquetaEstat } from "@/components/app/EtiquetaEstat";
 import { Mascota } from "@/components/Mascota";
 import { Targeta } from "@/components/ui/Targeta";
 import { getAny } from "@/lib/dades";
 import { enllacGoogle } from "@/lib/ics";
 import { estatBloc } from "@/lib/regles/normes";
-import { MESOS, formatData, formatHora } from "@/lib/regles/temps";
+import { MESOS, deMes, formatData, formatHora } from "@/lib/regles/temps";
 import { euros, majuscula } from "@/lib/text";
 import { EditorPla } from "./EditorPla";
 
@@ -37,69 +39,82 @@ export default async function PlaPage({ params }: PageProps<"/pla/[mes]">) {
   const final = pla.final_aprox ? new Date(pla.final_aprox) : null;
   const restant = estatBloc(plans, pla.bloc, pla.mes).restant;
 
-  return (
-    <div className="flex flex-col gap-4">
-      <Link href="/calendari" className="text-sm font-semibold text-cotorra-700">← Calendari</Link>
+  const acabat = pla.estat === "fet";
 
-      <header className="flex items-center gap-3">
-        {persones.length > 0 && <Avatars persones={persones} className="size-12 text-lg" />}
-        <div className="min-w-0 flex-1">
-          <h1 className="text-3xl font-semibold capitalize text-cotorra-700">{MESOS[mes - 1]}</h1>
-          <p className="text-sm text-tinta/70">
+  return (
+    <div className="flex flex-col gap-6">
+      <Link href="/calendari" className="-ml-1 inline-flex w-fit items-center gap-0.5 pt-1 text-sm font-medium text-stone-500 hover:text-tinta">
+        <ChevronLeft className="size-4" aria-hidden /> Calendari
+      </Link>
+
+      <header className="flex flex-col gap-3">
+        <div className="flex items-center justify-between">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">
+            Cotorrada {deMes(mes)}
+          </p>
+          <EtiquetaEstat estat={pla.estat} />
+        </div>
+        <h1 className="text-[34px] leading-[1.1] font-normal">
+          {pla.visible && pla.titol ? pla.titol : majuscula(MESOS[mes - 1])}
+        </h1>
+        <div className="flex items-center gap-2.5">
+          {persones.length > 0 && <Avatars persones={persones} className="size-7 text-xs" anell="ring-crema" />}
+          <p className="text-sm text-stone-600">
             {persones.length
-              ? `Organitza ${organitzadores(pla)}${pla.es_meva ? " (tu!)" : ""}`
-              : "Organitzadora per sortejar 🎲"}
+              ? `Organitza ${organitzadores(pla)}${pla.es_meva ? " (tu)" : ""}`
+              : "Organitzadora per sortejar"}
           </p>
         </div>
-        <EtiquetaEstat estat={pla.estat} />
       </header>
 
       {pla.visible && pla.titol ? (
-        <Targeta className="flex flex-col gap-3">
+        <Targeta className="flex flex-col gap-5">
           {!pla.anunciat_at && (
-            <p className="rounded-xl bg-groc-100 px-3 py-1.5 text-sm">🤫 Esborrany: encara només el veus tu.</p>
-          )}
-          <h2 className="text-2xl font-semibold">{pla.titol}</h2>
-          {inici && (
-            <p className="flex gap-2">
-              <span aria-hidden>📅</span>
-              <span>
-                <span>{majuscula(formatData(inici))}</span>
-                <br />
-                {formatHora(inici)}
-                {final && ` – ${formatHora(final)} aprox.`}
-              </span>
+            <p className="flex items-center gap-2 rounded-lg bg-groc-50 px-3 py-2 text-sm text-groc-700">
+              <EyeOff className="size-4" aria-hidden /> Esborrany: encara només el veus tu.
             </p>
           )}
-          {pla.lloc_nom && (
-            <p className="flex gap-2">
-              <span aria-hidden>📍</span>
-              {pla.lloc_url ? (
-                <a href={pla.lloc_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-cotorra-700 underline">
-                  {pla.lloc_nom}
-                </a>
-              ) : (
-                <span>{pla.lloc_nom}</span>
-              )}
-            </p>
+          <dl className="flex flex-col gap-4 text-[15px]">
+            {inici && (
+              <Dada Icona={CalendarDays} etiqueta="Quan">
+                {majuscula(formatData(inici))}
+                <span className="block text-stone-500">
+                  {formatHora(inici)}
+                  {final && ` – ${formatHora(final)} aprox.`}
+                </span>
+              </Dada>
+            )}
+            {pla.lloc_nom && (
+              <Dada Icona={MapPin} etiqueta="On">
+                {pla.lloc_url ? (
+                  <a href={pla.lloc_url} target="_blank" rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-medium text-cotorra-700 underline decoration-cotorra-300 underline-offset-4">
+                    {pla.lloc_nom} <ArrowUpRight className="size-3.5" aria-hidden />
+                  </a>
+                ) : (
+                  pla.lloc_nom
+                )}
+              </Dada>
+            )}
+            {pla.cost_previst != null && (
+              <Dada Icona={Wallet} etiqueta="Cost per persona">
+                <span className="tabular-nums">{euros(Number(pla.cost_previst))}</span> per persona
+                {pla.cost_real != null && (
+                  <span className="text-stone-500 tabular-nums"> · real {euros(Number(pla.cost_real))}</span>
+                )}
+              </Dada>
+            )}
+          </dl>
+          {pla.descripcio && (
+            <p className="border-t border-stone-100 pt-5 leading-relaxed whitespace-pre-line text-stone-700">{pla.descripcio}</p>
           )}
-          {pla.cost_previst != null && (
-            <p className="flex gap-2">
-              <span aria-hidden>💶</span>
-              <span>
-                {euros(Number(pla.cost_previst))} per persona
-                {pla.cost_real != null && ` (real: ${euros(Number(pla.cost_real))})`}
-              </span>
-            </p>
-          )}
-          {pla.descripcio && <p className="whitespace-pre-line leading-relaxed">{pla.descripcio}</p>}
 
-          {pla.anunciat_at && inici && pla.estat !== "fet" && (
-            <div className="mt-1 grid grid-cols-2 gap-2">
+          {pla.anunciat_at && inici && !acabat && (
+            <div className="grid grid-cols-2 gap-2 border-t border-stone-100 pt-5">
               <a
                 href={enllacGoogle({
                   uid: `pla-${pla.plan_id}@cotorrades`,
-                  titol: `🦜 ${pla.titol}`,
+                  titol: pla.titol,
                   descripcio: pla.descripcio,
                   lloc: pla.lloc_nom,
                   inici,
@@ -107,36 +122,45 @@ export default async function PlaPage({ params }: PageProps<"/pla/[mes]">) {
                 })}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-12 items-center justify-center rounded-2xl bg-white text-center text-sm font-bold ring-2 ring-cotorra-200"
+                className={classesBoto("secundari") + " text-sm"}
               >
-                + Google Calendar
+                <CalendarPlus className="size-4" aria-hidden /> Google
               </a>
-              <a
-                href={`/pla/${mes}/ics`}
-                className="flex min-h-12 items-center justify-center rounded-2xl bg-white text-center text-sm font-bold ring-2 ring-cotorra-200"
-              >
-                + Apple / altres
+              <a href={`/pla/${mes}/ics`} className={classesBoto("secundari") + " text-sm"}>
+                <CalendarPlus className="size-4" aria-hidden /> Apple
               </a>
             </div>
           )}
         </Targeta>
       ) : (
-        <Targeta className="flex flex-col items-center gap-2 py-8 text-center">
-          <Mascota className="size-24" balanceja />
+        <Targeta className="flex flex-col items-center gap-4 px-6 py-10 text-center">
+          <Mascota className="size-16" />
           {pla.pista ? (
             <>
-              <p className="text-sm font-bold uppercase tracking-wide text-tinta/60">Pista misteriosa</p>
-              <p className="font-display text-2xl text-cotorra-700">🔮 {pla.pista}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">Pista misteriosa</p>
+              <p className="font-display text-[26px] leading-snug italic">«{pla.pista}»</p>
             </>
           ) : (
-            <p className="text-tinta/70">
-              {persones.length ? "Encara és un misteri… 🤫" : "Aquest mes encara no té organitzadora."}
+            <p className="font-display text-xl italic text-stone-500">
+              {persones.length ? "Encara és un misteri." : "Aquest mes encara no té organitzadora."}
             </p>
           )}
         </Targeta>
       )}
 
       {potEditar && <EditorPla pla={pla} restantBloc={restant} esAdmin={jo.is_admin && !pla.es_meva} />}
+    </div>
+  );
+}
+
+function Dada({ Icona, etiqueta, children }: { Icona: LucideIcon; etiqueta: string; children: React.ReactNode }) {
+  return (
+    <div className="flex gap-3.5">
+      <Icona className="mt-0.5 size-[18px] shrink-0 text-stone-400" strokeWidth={1.8} aria-hidden />
+      <div>
+        <dt className="sr-only">{etiqueta}</dt>
+        <dd>{children}</dd>
+      </div>
     </div>
   );
 }

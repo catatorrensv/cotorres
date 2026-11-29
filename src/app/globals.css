@@ -1,61 +1,76 @@
 @import "tailwindcss";
 
 /*
- * Tema Cotorrades: verd cotorra + groc + coral, càlid i alegre.
- * Colors com a tokens perquè Tailwind generi utilitats (bg-cotorra-500...).
+ * Sistema de disseny de Cotorrades
+ * ---------------------------------
+ * To: editorial, càlid i adult. Paper clar, tinta gairebé negra, verd cotorra
+ * profund com a color de marca i groc/coral només com a accents puntuals
+ * (regla 60-30-10: neutres · verd · accents).
+ *
+ * Tipografia: Fraunces (serif amb caràcter) per a títols i xifres grans;
+ * Inter per a la interfície i el text.
  */
 @theme {
-  --color-cotorra-50: #eefbf1;
-  --color-cotorra-100: #d6f5dd;
-  --color-cotorra-200: #aeeabd;
-  --color-cotorra-300: #8edc8a;
-  --color-cotorra-400: #4cc771;
-  --color-cotorra-500: #2db55d;
-  --color-cotorra-600: #1e8e4a;
-  --color-cotorra-700: #18703c;
-  --color-cotorra-800: #155a33;
-  --color-cotorra-900: #0f3d24;
+  /* Verd cotorra: més profund i menys saturat que un verd "de joguina". */
+  --color-cotorra-50: #f1f7f3;
+  --color-cotorra-100: #dcebe1;
+  --color-cotorra-200: #b9d7c4;
+  --color-cotorra-300: #8dbe9f;
+  --color-cotorra-400: #4fa06f;
+  --color-cotorra-500: #2e8a57;
+  --color-cotorra-600: #23704a;
+  --color-cotorra-700: #1c5a3c;
+  --color-cotorra-800: #164631;
+  --color-cotorra-900: #0f3323;
+  --color-cotorra-950: #0a2218;
 
-  --color-groc-100: #fff5d1;
-  --color-groc-300: #ffe27a;
-  --color-groc-400: #ffc93c;
-  --color-groc-600: #c99400;
+  /* Groc mostassa (accent càlid). */
+  --color-groc-50: #fdf8e8;
+  --color-groc-100: #faefc8;
+  --color-groc-300: #f2d27a;
+  --color-groc-400: #e9b949;
+  --color-groc-600: #a87f15;
+  --color-groc-700: #7d5e10;
 
-  --color-coral-100: #ffe3df;
-  --color-coral-300: #ff8a7a;
-  --color-coral-400: #ff6b57;
-  --color-coral-600: #e2483a;
+  /* Coral terracota (accent per a avisos i moments especials). */
+  --color-coral-50: #fdf1ee;
+  --color-coral-100: #fadcd5;
+  --color-coral-300: #f0a190;
+  --color-coral-400: #e07a63;
+  --color-coral-600: #b9533d;
+  --color-coral-700: #933f2e;
 
-  --color-crema: #fffbf0;
-  --color-tinta: #1d2a22;
+  /* Paper i tinta (neutres càlids, mai blanc i negre purs). */
+  --color-crema: #f6f4ef;
+  --color-tinta: #1c1917;
 
-  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
-  --font-display: var(--font-fredoka), var(--font-nunito), ui-rounded, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
 
-  --animate-balanceig: balanceig 2.4s ease-in-out infinite;
-  --animate-apareix: apareix 0.4s ease-out both;
-  --animate-girar: girar 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
-  --animate-bot: bot 0.6s ease-in-out infinite alternate;
+  --animate-balanceig: balanceig 3s ease-in-out infinite;
+  --animate-apareix: apareix 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-girar: girar 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-bot: bot 0.7s ease-in-out infinite alternate;
 
   @keyframes balanceig {
-    0%, 100% { transform: rotate(-4deg); }
-    50% { transform: rotate(4deg); }
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+  @keyframes apareix {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
   }
   @keyframes girar {
-    from { opacity: 0; transform: perspective(600px) rotateY(90deg) scale(0.8); }
-    to { opacity: 1; transform: perspective(600px) rotateY(0) scale(1); }
+    from { opacity: 0; transform: perspective(800px) rotateX(-70deg); }
+    to { opacity: 1; transform: perspective(800px) rotateX(0); }
   }
   @keyframes bot {
     from { transform: translateY(0); }
-    to { transform: translateY(-10px); }
+    to { transform: translateY(-6px); }
   }
   @keyframes confeti {
     from { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
-    to { transform: translateY(110vh) rotate(720deg); opacity: 0.8; }
-  }
-  @keyframes apareix {
-    from { opacity: 0; transform: translateY(8px) scale(0.98); }
-    to { opacity: 1; transform: none; }
+    to { transform: translateY(110vh) rotate(540deg); opacity: 0.6; }
   }
 }
 
@@ -65,18 +80,31 @@
 
 html {
   -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--color-crema);
   color: var(--color-tinta);
   font-family: var(--font-sans);
-  /* Respecta el "notch" i la barra inferior de l'iPhone. */
+  font-feature-settings: "cv11", "ss01";
   padding-top: env(safe-area-inset-top);
 }
 
-h1, h2, h3, .font-display {
-  font-family: var(--font-display);
+/* Títols en serif, amb el tracking ajustat de les mides grans.
+   Dins de @layer base perquè les utilitats (font-sans, tracking-*) hi puguin. */
+@layer base {
+  h1, h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  h1, h2, .font-display {
+    font-optical-sizing: auto;
+  }
+}
+
+::selection {
+  background: var(--color-cotorra-200);
 }
 
 @media (prefers-reduced-motion: reduce) {

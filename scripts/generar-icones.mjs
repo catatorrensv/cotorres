@@ -33,7 +33,7 @@ for (const [mida, nom, escala, arrodonida] of ICONES) {
     <html><body style="margin:0;background:transparent">
       <div style="width:${mida}px;height:${mida}px;display:grid;place-items:center;
                   border-radius:${arrodonida ? mida * 0.22 : 0}px;
-                  background:radial-gradient(circle at 50% 35%, #FFE27A, #FFC93C 70%)">
+                  background:linear-gradient(160deg, #FBF6EA, #F1E6CC)">
         <div style="width:${mida * escala}px;height:${mida * escala}px">${svg.replace("<svg ", '<svg width="100%" height="100%" ')}</div>
       </div>
     </body></html>`);

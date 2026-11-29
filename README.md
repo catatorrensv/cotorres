@@ -63,7 +63,7 @@ puntuacions, fotos, rànquing i premis. Tota en català.
 5. **Authentication → Auth Hooks → Add hook → "Before User Created"** → tipus *Postgres* →
    esquema `public`, funció `hook_abans_crear_usuaria`.
 6. **Authentication → Emails → Templates:** a **"Magic Link"** i a **"Confirm signup"** posa com a
-   assumpte `🦜 El teu codi per entrar a Cotorrades` i enganxa el contingut de
+   assumpte `El teu codi per entrar a Cotorrades` i enganxa el contingut de
    [`supabase/templates/codi.html`](supabase/templates/codi.html).
 7. **Authentication → URL Configuration:** *Site URL* = `https://cotorrades.vercel.app`.
 

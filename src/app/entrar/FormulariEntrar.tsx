@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { Boto } from "@/components/ui/Boto";
+import { Missatge, classesInput } from "@/components/ui/Camp";
 import { enviarCodi, verificarCodi, type EstatEntrar } from "./actions";
 
 const INICIAL: EstatEntrar = { pas: "correu" };
@@ -13,11 +14,11 @@ export function FormulariEntrar({ invitacio }: { invitacio?: string }) {
   if (estatCorreu.pas === "codi") {
     return (
       <form action={accioCodi} className="flex flex-col gap-4 animate-apareix">
-        <p className="text-center">
-          T&apos;hem enviat un codi de 6 xifres a <strong>{estatCorreu.email}</strong>.
-          <br />
-          <span className="text-sm text-tinta/70">Mira també la carpeta de correu brossa.</span>
-        </p>
+        <div className="text-center">
+          <p>T&apos;hem enviat un codi de 6 xifres a</p>
+          <p className="font-medium">{estatCorreu.email}</p>
+          <p className="mt-2 text-sm text-stone-500">Si no el veus, mira la carpeta de correu brossa.</p>
+        </div>
         <input type="hidden" name="email" value={estatCorreu.email} />
         <label className="sr-only" htmlFor="codi">Codi</label>
         <input
@@ -30,18 +31,18 @@ export function FormulariEntrar({ invitacio }: { invitacio?: string }) {
           required
           autoFocus
           placeholder="123456"
-          className="h-16 rounded-2xl bg-white text-center font-display text-3xl tracking-[0.4em] ring-2 ring-cotorra-200 focus:outline-none focus:ring-cotorra-500"
+          className="h-16 rounded-xl border border-stone-300 bg-white text-center font-display text-[32px] font-light tracking-[0.35em] tabular-nums placeholder:text-stone-300 focus:border-cotorra-600 focus:outline-none focus:ring-3 focus:ring-cotorra-600/15"
         />
-        {estatCodi.error && <p role="alert" className="text-center text-coral-600">{estatCodi.error}</p>}
+        <Missatge r={estatCodi.error ? { error: estatCodi.error } : null} />
         <Boto type="submit" disabled={verificant}>{verificant ? "Comprovant…" : "Entrar"}</Boto>
       </form>
     );
   }
 
   return (
-    <form action={accioCorreu} className="flex flex-col gap-4">
+    <form action={accioCorreu} className="flex flex-col gap-3">
       {invitacio && <input type="hidden" name="invitacio" value={invitacio} />}
-      <label htmlFor="email" className="font-semibold">El teu correu</label>
+      <label htmlFor="email" className="text-sm font-medium text-stone-700">Correu electrònic</label>
       <input
         id="email"
         name="email"
@@ -51,13 +52,11 @@ export function FormulariEntrar({ invitacio }: { invitacio?: string }) {
         required
         defaultValue={estatCorreu.email}
         placeholder="nom@exemple.com"
-        className="h-14 rounded-2xl bg-white px-4 text-lg ring-2 ring-cotorra-200 focus:outline-none focus:ring-cotorra-500"
+        className={`${classesInput} h-12`}
       />
-      {estatCorreu.error && <p role="alert" className="text-coral-600">{estatCorreu.error}</p>}
+      <Missatge r={estatCorreu.error ? { error: estatCorreu.error } : null} />
       <Boto type="submit" disabled={enviant}>{enviant ? "Enviant…" : "Envia'm el codi"}</Boto>
-      <p className="text-center text-sm text-tinta/70">
-        Sense contrasenyes: et farem arribar un codi per correu.
-      </p>
+      <p className="text-center text-[13px] text-stone-500">Sense contrasenyes: t&apos;enviarem un codi per correu.</p>
     </form>
   );
 }

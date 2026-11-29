@@ -4,9 +4,9 @@ import { Mascota } from "@/components/Mascota";
 export function Aviat({ titol, text }: { titol: string; text: string }) {
   return (
     <div className="flex flex-col items-center gap-3 py-16 text-center">
-      <Mascota className="size-28" balanceja />
-      <h1 className="text-2xl font-semibold text-cotorra-700">{titol}</h1>
-      <p className="max-w-xs text-tinta/70">{text}</p>
+      <Mascota className="size-20" />
+      <h1 className="text-2xl font-medium">{titol}</h1>
+      <p className="max-w-xs text-stone-500">{text}</p>
     </div>
   );
 }

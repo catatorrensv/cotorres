@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
-import { Mascota } from "@/components/Mascota";
-import { Targeta } from "@/components/ui/Targeta";
+import { ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = { title: "Normes" };
 
 /**
- * Les normes del joc. Les marcades amb ✅ les fa complir l'app automàticament.
+ * Les normes del joc. Les que tenen la marca «L'app ho controla» les fa complir l'app automàticament.
  * Si canvies alguna norma, revisa també src/lib/regles/normes.ts i les
  * funcions SQL de supabase/migrations.
  */
-const NORMES: { emoji: string; titol: string; text: React.ReactNode; app?: string }[] = [
+const NORMES: { titol: string; text: React.ReactNode; app?: string }[] = [
   {
-    emoji: "🗓️",
     titol: "Un pla cada mes",
     text: (
       <>
@@ -22,7 +20,6 @@ const NORMES: { emoji: string; titol: string; text: React.ReactNode; app?: strin
     ),
   },
   {
-    emoji: "💶",
     titol: "Pressupost",
     text: (
       <>
@@ -33,7 +30,6 @@ const NORMES: { emoji: string; titol: string; text: React.ReactNode; app?: strin
     app: "L'app t'avisa si un pla supera el que queda al bloc.",
   },
   {
-    emoji: "🥂",
     titol: "Temps juntes",
     text: (
       <>
@@ -43,7 +39,6 @@ const NORMES: { emoji: string; titol: string; text: React.ReactNode; app?: strin
     ),
   },
   {
-    emoji: "📣",
     titol: "Anunci amb antelació",
     text: (
       <>
@@ -54,7 +49,6 @@ const NORMES: { emoji: string; titol: string; text: React.ReactNode; app?: strin
     app: "L'app no deixa anunciar un pla amb menys de 7 dies.",
   },
   {
-    emoji: "↔️",
     titol: "Flexibilitat de data",
     text: (
       <>
@@ -65,7 +59,6 @@ const NORMES: { emoji: string; titol: string; text: React.ReactNode; app?: strin
     app: "L'app no deixa moure'l més enllà.",
   },
   {
-    emoji: "🃏",
     titol: "Comodí",
     text: (
       <>
@@ -75,7 +68,6 @@ const NORMES: { emoji: string; titol: string; text: React.ReactNode; app?: strin
     ),
   },
   {
-    emoji: "⭐",
     titol: "Puntuació",
     text: (
       <>
@@ -87,15 +79,14 @@ const NORMES: { emoji: string; titol: string; text: React.ReactNode; app?: strin
     ),
   },
   {
-    emoji: "🏆",
     titol: "Premis",
     text: (
       <>
         La nota anual de cada una és la mitjana dels seus 2 plans (el de parella compta igual per a les
         dues). En cas d&apos;empat guanya qui tingui més nota en &quot;temps de qualitat juntes&quot;.
         <br />
-        🥇 <strong>Cotorra d&apos;Or</strong> per a la guanyadora · 🥈 <strong>Cotorra de Plata</strong> per a
-        la millor parella · 🍰 <strong>Penyora</strong>: la darrera convida a berenar la guanyadora.
+        La <strong>Cotorra d&apos;Or</strong> per a la guanyadora, la <strong>Cotorra de Plata</strong> per a la
+        millor parella i, de <strong>penyora</strong>, la darrera convida a berenar la guanyadora.
       </>
     ),
   },
@@ -103,23 +94,26 @@ const NORMES: { emoji: string; titol: string; text: React.ReactNode; app?: strin
 
 export default function NormesPage() {
   return (
-    <div className="flex flex-col gap-4">
-      <header className="flex items-center gap-3">
-        <Mascota className="size-14" />
-        <h1 className="text-3xl font-semibold text-cotorra-700">Normes del joc</h1>
+    <div className="flex flex-col gap-6">
+      <header className="pt-2">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">Les regles de la gàbia</p>
+        <h1 className="mt-1.5 text-[34px] leading-tight font-normal">Normes del joc</h1>
       </header>
-      <ol className="flex flex-col gap-3">
+      <ol className="divide-y divide-stone-100 rounded-2xl border border-stone-200/80 bg-white">
         {NORMES.map((n, i) => (
-          <li key={n.titol}>
-            <Targeta className="animate-apareix" style={{ animationDelay: `${i * 40}ms` }}>
-              <h2 className="flex items-center gap-2 text-xl font-semibold">
-                <span aria-hidden>{n.emoji}</span> {n.titol}
-              </h2>
-              <p className="mt-2 leading-relaxed">{n.text}</p>
+          <li key={n.titol} className="flex gap-4 p-5">
+            <span className="font-display text-2xl leading-none font-light text-cotorra-600 tabular-nums">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <div className="min-w-0 flex-1">
+              <h2 className="text-lg leading-snug font-normal">{n.titol}</h2>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-stone-600">{n.text}</p>
               {n.app && (
-                <p className="mt-3 rounded-xl bg-cotorra-50 px-3 py-2 text-sm text-cotorra-800">✅ {n.app}</p>
+                <p className="mt-3 flex items-start gap-1.5 text-[13px] text-cotorra-700">
+                  <ShieldCheck className="mt-px size-4 shrink-0" aria-hidden /> {n.app}
+                </p>
               )}
-            </Targeta>
+            </div>
           </li>
         ))}
       </ol>

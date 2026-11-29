@@ -22,19 +22,19 @@ export async function enviarCodi(_prev: EstatEntrar, form: FormData): Promise<Es
   const invitacio = String(form.get("invitacio") ?? "").trim();
 
   if (!RE_EMAIL.test(email)) {
-    return { pas: "correu", email, error: "Aquest correu no sembla vàlid 🤔" };
+    return { pas: "correu", email, error: "Aquest correu no sembla vàlid." };
   }
 
   const admin = createAdminClient();
   const { data: convidada, error: errConv } = await admin.rpc("correu_convidat", { p_email: email });
-  if (errConv) return { pas: "correu", email, error: "Ups! No hem pogut connectar. Torna-ho a provar." };
+  if (errConv) return { pas: "correu", email, error: "No hem pogut connectar. Torna-ho a provar." };
 
   if (!convidada) {
     if (!invitacio) {
       return {
         pas: "correu",
         email,
-        error: "Aquest correu encara no és a la gàbia. Obre l'enllaç d'invitació que t'ha passat la Cata per WhatsApp 🦜",
+        error: "Aquest correu encara no és a la gàbia. Obre l'enllaç d'invitació que t'ha passat la Cata per WhatsApp.",
       };
     }
     const { data: ok } = await admin.rpc("acceptar_invitacio", { p_email: email, p_codi: invitacio });
@@ -54,7 +54,7 @@ export async function enviarCodi(_prev: EstatEntrar, form: FormData): Promise<Es
       pas: "correu",
       email,
       error: massa
-        ? "Massa intents seguits. Espera un minutet i torna-ho a provar ⏳"
+        ? "Massa intents seguits. Espera un minut i torna-ho a provar."
         : "No hem pogut enviar el codi. Torna-ho a provar d'aquí a una estona.",
     };
   }

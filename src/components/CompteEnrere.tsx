@@ -8,27 +8,31 @@ function subscriu(cb: () => void) {
 }
 const segonsAra = () => Math.floor(Date.now() / 1000);
 
-/** Compte enrere fins a una data (dies, hores, minuts i segons). */
-export function CompteEnrere({ fins }: { fins: string }) {
+/** Compte enrere tipogràfic (xifres en serif, separadors fins). */
+export function CompteEnrere({ fins, clar = false }: { fins: string; clar?: boolean }) {
   const ara = useSyncExternalStore(subscriu, segonsAra, () => null);
-  if (ara === null) return <div className="h-20" aria-hidden />;
+  if (ara === null) return <div className="h-16" aria-hidden />;
 
   const queda = Math.floor(new Date(fins).getTime() / 1000) - ara;
   if (queda <= 0) {
-    return <p className="font-display text-3xl font-semibold text-coral-600">És ara! 🎉</p>;
+    return <p className="font-display text-3xl">És ara.</p>;
   }
   const parts = [
     { v: Math.floor(queda / 86400), t: "dies" },
     { v: Math.floor((queda % 86400) / 3600), t: "hores" },
-    { v: Math.floor((queda % 3600) / 60), t: "min" },
-    { v: queda % 60, t: "seg" },
+    { v: Math.floor((queda % 3600) / 60), t: "minuts" },
+    { v: queda % 60, t: "segons" },
   ];
   return (
-    <div className="grid grid-cols-4 gap-2" role="timer" aria-label={`Falten ${parts[0].v} dies i ${parts[1].v} hores`}>
+    <div
+      className={`grid grid-cols-4 divide-x ${clar ? "divide-white/15" : "divide-stone-200"}`}
+      role="timer"
+      aria-label={`Falten ${parts[0].v} dies i ${parts[1].v} hores`}
+    >
       {parts.map((p) => (
-        <div key={p.t} className="rounded-2xl bg-white/80 py-2 text-center">
-          <div className="font-display text-3xl font-semibold tabular-nums text-cotorra-700">{p.v}</div>
-          <div className="text-xs font-bold uppercase text-tinta/60">{p.t}</div>
+        <div key={p.t} className="px-1 text-center first:pl-0 last:pr-0">
+          <div className="font-display text-[34px] leading-none font-light tabular-nums">{String(p.v).padStart(2, "0")}</div>
+          <div className={`mt-1.5 text-[11px] uppercase tracking-[0.12em] ${clar ? "text-white/60" : "text-stone-500"}`}>{p.t}</div>
         </div>
       ))}
     </div>

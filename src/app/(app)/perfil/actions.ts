@@ -25,7 +25,7 @@ export async function desarAvatar(path: string): Promise<Resultat> {
     await supabase.storage.from("avatars").remove([perfil.avatar_path]);
   }
   revalidatePath("/", "layout");
-  return { ok: "Quina foto més maca! 📸" };
+  return { ok: "Foto actualitzada." };
 }
 
 export async function regenerarToken(): Promise<Resultat> {

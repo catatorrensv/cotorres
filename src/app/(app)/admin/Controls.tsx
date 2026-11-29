@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState, useTransition } from "react";
-import { Boto } from "@/components/ui/Boto";
+import { Boto, classesBoto } from "@/components/ui/Boto";
 import { Camp, Missatge } from "@/components/ui/Camp";
 import { canviarCodi, type Resultat } from "./actions";
 
@@ -27,7 +27,7 @@ export function BotoAccio({
       <Boto
         type="button"
         variant={variant}
-        className={petit ? "min-h-10 w-auto px-3 text-sm" : ""}
+        className={petit ? "min-h-9 w-auto px-3 text-[13px]" : ""}
         disabled={pendent}
         onClick={() => {
           if (!confirm(confirmacio)) return;
@@ -44,21 +44,21 @@ export function BotoAccio({
 export function EnllacInvitacio({ url }: { url: string }) {
   const [copiat, setCopiat] = useState(false);
   const [r, accio, pendent] = useActionState(canviarCodi, null);
-  const text = `🦜 Piu piu! Entra a Cotorrades, la nostra app per al 2027: ${url}`;
+  const text = `🦜 Piu piu! Entra a Cotorrades, la nostra app per al 2027: ${url}`; // (al WhatsApp sí que hi va la cotorra)
   return (
     <div className="flex flex-col gap-3">
-      <p className="break-all rounded-xl bg-black/5 px-3 py-2 font-mono text-sm">{url}</p>
+      <p className="break-all rounded-lg bg-stone-100 px-3 py-2.5 font-mono text-[13px] text-stone-700">{url}</p>
       <div className="grid grid-cols-2 gap-2">
         <Boto type="button" variant="secundari" onClick={async () => {
           await navigator.clipboard.writeText(url);
           setCopiat(true);
           setTimeout(() => setCopiat(false), 2000);
         }}>
-          {copiat ? "✅ Copiat" : "Copiar"}
+          {copiat ? "Copiat" : "Copiar"}
         </Boto>
         <a href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer"
-          className="flex min-h-12 items-center justify-center rounded-2xl bg-[#25D366] px-3 font-display text-lg font-semibold text-white">
-          WhatsApp
+          className={classesBoto("principal")}>
+          Enviar per WhatsApp
         </a>
       </div>
       <form action={accio} className="flex flex-col gap-2">

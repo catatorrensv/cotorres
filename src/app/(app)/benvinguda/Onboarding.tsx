@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { Mascota } from "@/components/Mascota";
 import { Boto } from "@/components/ui/Boto";
 import { Targeta } from "@/components/ui/Targeta";
+import { Avis } from "@/components/ui/Camp";
+import { Bell, Check, Download, MoreVertical, Share, SquarePlus } from "lucide-react";
 import { SubscripcioCalendari } from "@/components/perfil/SubscripcioCalendari";
 import { marcarOnboarding } from "../perfil/actions";
 
@@ -51,73 +53,78 @@ export function Onboarding({ nom, urlCalendari }: { nom: string; urlCalendari: s
 
   const seguent = () => setPas((p) => Math.min(p + 1, PASSOS.length - 1));
 
+  const titol = "text-[30px] leading-tight font-normal";
+  const etiqueta = "text-xs font-semibold uppercase tracking-[0.12em] text-stone-500";
+
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex min-h-[calc(100dvh-10rem)] flex-col gap-8 pt-2">
       {/* Indicador de passos */}
-      <ol className="flex justify-center gap-2" aria-label="Passos">
+      <ol className="flex gap-1.5" aria-label="Passos">
         {PASSOS.map((p, i) => (
           <li key={p} aria-current={i === pas ? "step" : undefined}
-            className={`h-2 rounded-full transition-all ${i === pas ? "w-8 bg-cotorra-500" : i < pas ? "w-2 bg-cotorra-300" : "w-2 bg-black/10"}`}>
+            className={`h-1 flex-1 rounded-full transition-colors duration-300 ${i <= pas ? "bg-cotorra-700" : "bg-stone-200"}`}>
             <span className="sr-only">{p}</span>
           </li>
         ))}
       </ol>
 
-      <div key={pas} className="animate-apareix flex flex-col gap-4">
+      <div key={pas} className="animate-apareix flex flex-1 flex-col gap-5">
         {pas === 0 && (
-          <div className="flex flex-col items-center gap-3 text-center">
-            <Mascota className="size-36" balanceja />
-            <h1 className="text-3xl font-semibold text-cotorra-700">Benvinguda, {nom}!</h1>
-            <p className="text-lg">Ja ets oficialment a la gàbia de les cotorres 🎉</p>
-            <p className="text-tinta/70">
-              Et preparem l&apos;app en 3 passets perquè no et perdis cap cotorrada: instal·lar-la, avisos i calendari.
+          <div className="flex flex-1 flex-col justify-center gap-4">
+            <Mascota className="size-20" />
+            <h1 className="text-[38px] leading-[1.05] font-normal">Benvinguda a la gàbia, {nom}.</h1>
+            <p className="text-lg leading-relaxed text-stone-600">
+              Un pla cada mes, les vuit juntes, durant tot el 2027. Abans de començar, deixem l&apos;app a punt en tres passos.
             </p>
           </div>
         )}
 
         {pas === 1 && (
           <>
-            <h1 className="text-center text-3xl font-semibold text-cotorra-700">📲 Posa&apos;m a la pantalla d&apos;inici</h1>
+            <div>
+              <p className={etiqueta}>Pas 1 de 3</p>
+              <h1 className={`mt-1.5 ${titol}`}>Instal·la l&apos;app a la pantalla d&apos;inici</h1>
+            </div>
             {instalada ? (
-              <Targeta className="text-center">✅ Ja tens l&apos;app instal·lada. Molt bé!</Targeta>
+              <Targeta className="flex items-center gap-3">
+                <Check className="size-5 text-cotorra-600" aria-hidden /> Ja tens l&apos;app instal·lada.
+              </Targeta>
             ) : (
               <>
-                <div className="grid grid-cols-2 gap-2 rounded-2xl bg-black/5 p-1" role="tablist">
+                <div className="grid grid-cols-2 gap-1 rounded-xl bg-stone-200/60 p-1" role="tablist">
                   {(["ios", "android"] as const).map((p) => (
                     <button key={p} type="button" role="tab" aria-selected={plataforma === p} onClick={() => setTriada(p)}
-                      className={`min-h-11 rounded-xl font-bold ${plataforma === p ? "bg-white shadow" : "text-tinta/60"}`}>
-                      {p === "ios" ? "🍎 iPhone" : "🤖 Android"}
+                      className={`min-h-10 rounded-lg text-sm font-medium transition-colors ${plataforma === p ? "bg-white shadow-sm" : "text-stone-500"}`}>
+                      {p === "ios" ? "iPhone" : "Android"}
                     </button>
                   ))}
                 </div>
                 {plataforma === "android" ? (
-                  <Targeta className="flex flex-col gap-3">
+                  <Targeta className="flex flex-col gap-4">
                     {prompt ? (
                       <Boto type="button" onClick={async () => { await prompt.prompt(); setPrompt(null); }}>
-                        Instal·lar Cotorrades
+                        <Download className="size-4" aria-hidden /> Instal·lar Cotorrades
                       </Boto>
                     ) : (
-                      <ol className="flex list-decimal flex-col gap-2 pl-5">
-                        <li>Obre aquesta pàgina amb <strong>Chrome</strong>.</li>
-                        <li>Toca el menú <strong>⋮</strong> (a dalt a la dreta).</li>
-                        <li>Tria <strong>«Instal·la l&apos;aplicació»</strong> o <strong>«Afegeix a la pantalla d&apos;inici»</strong>.</li>
-                      </ol>
+                      <Passos passos={[
+                        <>Obre aquesta pàgina amb <strong className="font-semibold">Chrome</strong>.</>,
+                        <>Toca el menú <MoreVertical className="inline size-4 align-[-3px]" aria-label="tres punts" /> a dalt a la dreta.</>,
+                        <>Tria <strong className="font-semibold">Instal·la l&apos;aplicació</strong> o <strong className="font-semibold">Afegeix a la pantalla d&apos;inici</strong>.</>,
+                        <>Obre Cotorrades des de la nova icona.</>,
+                      ]} />
                     )}
-                    <p className="text-sm text-tinta/70">Després obre-la des de la icona de la cotorra 🦜.</p>
                   </Targeta>
                 ) : (
-                  <Targeta className="flex flex-col gap-3">
+                  <Targeta className="flex flex-col gap-4">
                     {safariRaw !== "1" && plat === "ios" && (
-                      <p className="rounded-xl bg-coral-100 px-3 py-2 text-sm">
-                        ⚠️ A l&apos;iPhone només es pot instal·lar des de <strong>Safari</strong>. Copia l&apos;adreça i obre-la amb Safari.
-                      </p>
+                      <Avis>A l&apos;iPhone només es pot instal·lar des de Safari. Copia l&apos;adreça i obre-la amb Safari.</Avis>
                     )}
-                    <ol className="flex list-decimal flex-col gap-2 pl-5">
-                      <li>Toca el botó <strong>Comparteix</strong> <span aria-hidden>(el quadrat amb una fletxa ⬆️)</span> a la barra de Safari.</li>
-                      <li>Baixa i tria <strong>«Afegeix a la pantalla d&apos;inici»</strong>.</li>
-                      <li>Toca <strong>«Afegeix»</strong>.</li>
-                      <li>Obre l&apos;app des de la icona de la cotorra 🦜 i torna a entrar amb el teu correu i el codi (només aquest cop).</li>
-                    </ol>
+                    <Passos passos={[
+                      <>Toca <Share className="inline size-4 align-[-3px]" aria-label="Comparteix" /> <strong className="font-semibold">Comparteix</strong> a la barra de Safari.</>,
+                      <>Tria <strong className="font-semibold">Afegeix a la pantalla d&apos;inici</strong> <SquarePlus className="inline size-4 align-[-3px]" aria-hidden />.</>,
+                      <>Toca <strong className="font-semibold">Afegeix</strong>.</>,
+                      <>Obre Cotorrades des de la nova icona i torna a entrar amb el correu i el codi (només aquest cop).</>,
+                    ]} />
                   </Targeta>
                 )}
               </>
@@ -127,19 +134,22 @@ export function Onboarding({ nom, urlCalendari }: { nom: string; urlCalendari: s
 
         {pas === 2 && (
           <>
-            <h1 className="text-center text-3xl font-semibold text-cotorra-700">🔔 Piu piu!</h1>
-            <Targeta className="flex flex-col gap-2">
+            <div>
+              <p className={etiqueta}>Pas 2 de 3</p>
+              <h1 className={`mt-1.5 ${titol}`}>Avisos</h1>
+            </div>
+            <Targeta className="flex flex-col gap-4 leading-relaxed text-stone-700">
+              <Bell className="size-6 text-cotorra-700" strokeWidth={1.6} aria-hidden />
               <p>
                 L&apos;app t&apos;avisarà quan algú publiqui una pista, quan s&apos;acosti una cotorrada i quan toqui votar.
               </p>
               <p>
-                Les notificacions arriben al <strong>gener</strong>: quan estiguin a punt, l&apos;app te les demanarà i
-                només hauràs de dir que sí.
+                Els avisos arriben al <strong className="font-semibold">gener</strong>: quan estiguin a punt, l&apos;app te&apos;ls
+                demanarà i només hauràs d&apos;acceptar.
               </p>
               {plataforma === "ios" && (
-                <p className="rounded-xl bg-groc-100 px-3 py-2 text-sm">
-                  A l&apos;iPhone només funcionen si l&apos;app està <strong>instal·lada a la pantalla d&apos;inici</strong> (pas anterior)
-                  i tens iOS 16.4 o més nou.
+                <p className="border-t border-stone-100 pt-4 text-sm text-stone-500">
+                  A l&apos;iPhone només funcionen si l&apos;app està instal·lada a la pantalla d&apos;inici i tens iOS 16.4 o posterior.
                 </p>
               )}
             </Targeta>
@@ -148,35 +158,53 @@ export function Onboarding({ nom, urlCalendari }: { nom: string; urlCalendari: s
 
         {pas === 3 && (
           <>
-            <h1 className="text-center text-3xl font-semibold text-cotorra-700">📅 Tots els plans al teu calendari</h1>
-            <Targeta className="flex flex-col gap-3">
-              <p>Subscriu-t&apos;hi un cop i cada pla nou (o canvi de data) hi apareixerà sol.</p>
-              {urlCalendari && <SubscripcioCalendari url={urlCalendari} />}
-            </Targeta>
+            <div>
+              <p className={etiqueta}>Pas 3 de 3</p>
+              <h1 className={`mt-1.5 ${titol}`}>Tots els plans al teu calendari</h1>
+              <p className="mt-2 text-stone-600">Subscriu-t&apos;hi un cop i cada pla nou, o canvi de data, hi apareixerà sol.</p>
+            </div>
+            <Targeta>{urlCalendari && <SubscripcioCalendari url={urlCalendari} />}</Targeta>
           </>
         )}
 
         {pas === 4 && (
-          <div className="flex flex-col items-center gap-3 text-center">
-            <Mascota className="size-36" balanceja />
-            <h1 className="text-3xl font-semibold text-cotorra-700">A punt!</h1>
-            <p>Si mai ho necessites, tot això ho trobaràs al teu perfil.</p>
+          <div className="flex flex-1 flex-col justify-center gap-4">
+            <Mascota className="size-20" />
+            <h1 className="text-[38px] leading-[1.05] font-normal">Tot a punt.</h1>
+            <p className="text-lg leading-relaxed text-stone-600">
+              Si mai ho necessites, ho tens tot al teu perfil. Que comenci la temporada.
+            </p>
           </div>
         )}
       </div>
 
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-1">
         {pas < PASSOS.length - 1 ? (
-          <Boto type="button" onClick={seguent}>{pas === 0 ? "Comencem!" : "Següent"}</Boto>
+          <Boto type="button" onClick={seguent}>{pas === 0 ? "Comencem" : "Següent"}</Boto>
         ) : (
           <Boto type="button" onClick={async () => { await marcarOnboarding(); router.push("/"); }}>
-            Som-hi! 🦜
+            Entrar a l&apos;app
           </Boto>
         )}
         {pas > 0 && pas < PASSOS.length - 1 && (
-          <button type="button" onClick={seguent} className="min-h-11 text-sm text-tinta/60 underline">Ara no</button>
+          <button type="button" onClick={seguent} className="min-h-11 text-sm text-stone-500">Ara no</button>
         )}
       </div>
     </div>
+  );
+}
+
+function Passos({ passos }: { passos: React.ReactNode[] }) {
+  return (
+    <ol className="flex flex-col gap-3.5">
+      {passos.map((p, i) => (
+        <li key={i} className="flex gap-3 leading-relaxed text-stone-700">
+          <span className="grid size-6 shrink-0 place-items-center rounded-full bg-stone-100 text-xs font-semibold text-stone-600 tabular-nums">
+            {i + 1}
+          </span>
+          <span>{p}</span>
+        </li>
+      ))}
+    </ol>
   );
 }
