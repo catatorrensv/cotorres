@@ -7,6 +7,8 @@ import { diesEntre, partsMadrid } from "./temps";
 
 export const DIES_ANTELACIO_ANUNCI = 7;
 export const DIES_MAX_MOURE = 7;
+/** Fase 2: si queden aquests dies i el pla no s'ha anunciat, avís push a l'organitzadora. */
+export const DIES_RECORDATORI_ANUNCI = 14;
 export const PRESSUPOST_PER_BLOC = 100;
 
 /** Bloc de pressupost (1..4) d'un mes (1..12). */

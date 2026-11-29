@@ -111,7 +111,8 @@ Gmail (gratis, fins a 500 correus/dia):
 
 ### 2.5 Notificacions push i cron *(Fase 2)*
 
-Pendent: claus VAPID i el cron diari de Vercel (que també evita que Supabase Free pausi el
+Pendent: claus VAPID i el cron diari de Vercel (recordatori a l'organitzadora quan queden
+14 dies i no ha anunciat el pla; avisos 1 setmana i 1 dia abans; vots...) (que també evita que Supabase Free pausi el
 projecte per inactivitat).
 
 ## 3. Desenvolupament en local
