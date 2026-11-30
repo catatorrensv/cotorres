@@ -35,7 +35,7 @@ export default async function PerfilPage() {
 
       {token && (
         <Targeta className="flex flex-col gap-4">
-          <Seccio etiqueta="Calendari">Es plans an es teu calendari</Seccio>
+          <Seccio etiqueta="Calendari">Es plans al teu calendari</Seccio>
           <SubscripcioCalendari url={await urlCalendari(token.token)} />
           <BotoRegenerar />
         </Targeta>

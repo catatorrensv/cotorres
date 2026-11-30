@@ -39,7 +39,7 @@ export function errorAnunci(inici: Date, ara: Date = new Date()): string | null 
 
 /** Error si un pla anunciat es vol moure massa (±7 dies de la data anunciada). */
 export function errorMoure(nova: Date, anunciada: Date, ara: Date = new Date()): string | null {
-  if (nova.getTime() <= ara.getTime()) return "No es pot moure un pla an es passat";
+  if (nova.getTime() <= ara.getTime()) return "No es pot moure un pla al passat";
   if (diesEntre(nova, anunciada) > DIES_MAX_MOURE)
     return "Un cop anunciat, es pla només es pot moure 7 dies endavant o enrere";
   return null;

@@ -38,7 +38,7 @@ export function EditorPla({ pla, restantBloc, esAdmin }: Props) {
       : null;
   const costNum = Number(cost.replace(",", "."));
   const avisCost = cost && costNum > restantBloc
-    ? `Aquest pla (${euros(costNum)}) supera allò que queda an es bloc (${euros(Math.max(0, restantBloc))} per persona).`
+    ? `Aquest pla (${euros(costNum)}) supera allò que queda al bloc (${euros(Math.max(0, restantBloc))} per persona).`
     : null;
   const avisAnunci = pla.inici && !esAdmin ? errorAnunci(new Date(pla.inici), new Date(ara)) : null;
 

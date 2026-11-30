@@ -27,7 +27,7 @@ const NORMES: { titol: string; text: React.ReactNode; app?: string }[] = [
         Si un pla és car, es següents des bloc s&apos;han d&apos;ajustar a allò que queda. Es cost ho inclou tot.
       </>
     ),
-    app: "S'app t'avisa si un pla supera allò que queda an es bloc.",
+    app: "S'app t'avisa si un pla supera allò que queda al bloc.",
   },
   {
     titol: "Temps juntes",

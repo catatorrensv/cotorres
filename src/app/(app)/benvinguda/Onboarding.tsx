@@ -161,7 +161,7 @@ export function Onboarding({ nom, urlCalendari }: { nom: string; urlCalendari: s
           <>
             <div>
               <p className={etiqueta}>Pas 3 de 3</p>
-              <h1 className={`mt-1.5 ${titol}`}>Tots es plans an es teu calendari</h1>
+              <h1 className={`mt-1.5 ${titol}`}>Tots es plans al teu calendari</h1>
               <p className="mt-2 text-stone-600">Subscriu-t&apos;hi un cop i cada pla nou, o canvi de data, hi apareixerà sol.</p>
             </div>
             <Targeta>{urlCalendari && <SubscripcioCalendari url={urlCalendari} />}</Targeta>
@@ -173,7 +173,7 @@ export function Onboarding({ nom, urlCalendari }: { nom: string; urlCalendari: s
             <Mascota className="size-20" />
             <h1 className="text-[38px] leading-[1.05] font-normal">Tot a punt.</h1>
             <p className="text-lg leading-relaxed text-stone-600">
-              Si mai ho necessites, ho tens tot an es teu perfil. Que comenci sa temporada.
+              Si mai ho necessites, ho tens tot al teu perfil. Que comenci sa temporada.
             </p>
           </div>
         )}

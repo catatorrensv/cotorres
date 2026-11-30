@@ -217,7 +217,7 @@ Som de Mallorca i salam, així que tots els textos de l'app segueixen aquestes p
 |---|---|---|
 | Article personal | la Marta, l'Antònia | **na** Marta, **n'**Antònia, **n'**Espe, na Irene |
 | Article salat | el pla, la data, l'app, els plans, les normes | **es** pla, **sa** data, **s'**app, **es** plans, **ses** normes |
-| Contraccions | del pla, al calendari | **des** pla, **an es** calendari |
+| Contraccions | del pla, al calendari | **des** pla, **al** calendari (no «an es») |
 | 1a persona plural | comencem, organitzem | **començam**, **organitzam** |
 
 - L'article personal es genera amb `ambArticle()` de `src/lib/text.ts` (si cal una forma

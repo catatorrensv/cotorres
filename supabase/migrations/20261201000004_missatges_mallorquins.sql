@@ -216,7 +216,7 @@ begin
         raise exception 'Un cop anunciat, es pla només es pot moure 7 dies endavant o enrere' using errcode = '22023';
       end if;
       if p_inici <= now() then
-        raise exception 'No es pot moure un pla an es passat' using errcode = '22023';
+        raise exception 'No es pot moure un pla al passat' using errcode = '22023';
       end if;
     end if;
   end if;
