@@ -155,6 +155,14 @@ begin;
   end $$;
   reset role;
 
+  -- L'admin tampoc veu l'esborrany (també juga: res de spoilers).
+  select pg_temp.entrar('cata@cotorrades.test');
+  do $$ begin
+    assert (select titol is null and inici is null from public.v_plans where slot_id = 6),
+      'l''admin no veu esborranys de les altres';
+  end $$;
+  reset role;
+
   select pg_temp.entrar('laura@cotorrades.test');
   do $$ begin
     assert (select titol = 'Ceràmica' and es_meva from public.v_plans where slot_id = 6),

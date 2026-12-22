@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, CalendarDays, CalendarPlus, ChevronLeft, EyeOff, MapPin, Wallet, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, CalendarDays, CalendarPlus, ChevronDown, ChevronLeft, EyeOff, Wrench, MapPin, Wallet, type LucideIcon } from "lucide-react";
 import { Avatars } from "@/components/Avatar";
 import { classesBoto } from "@/components/ui/Boto";
 import { EtiquetaEstat } from "@/components/app/EtiquetaEstat";
@@ -34,7 +34,10 @@ export default async function PlaPage({ params }: PageProps<"/pla/[mes]">) {
   if (!pla) notFound();
 
   const persones = pla.organitzadores.map((id) => perfil(id)).filter((x) => !!x);
-  const potEditar = persones.length > 0 && (pla.es_meva || jo.is_admin);
+  // L'organitzadora edita el seu pla. Les altres el veuen en mode lectura.
+  // L'admin, a més, pot corregir plans ja anunciats des d'un desplegable tancat.
+  const potEditar = persones.length > 0 && pla.es_meva;
+  const potCorregir = !pla.es_meva && jo.is_admin && !!pla.anunciat_at;
   const inici = pla.inici ? new Date(pla.inici) : null;
   const final = pla.final_aprox ? new Date(pla.final_aprox) : null;
   const restant = estatBloc(plans, pla.bloc, pla.mes).restant;
@@ -148,7 +151,23 @@ export default async function PlaPage({ params }: PageProps<"/pla/[mes]">) {
         </Targeta>
       )}
 
-      {potEditar && <EditorPla pla={pla} restantBloc={restant} esAdmin={jo.is_admin && !pla.es_meva} />}
+      {potEditar && <EditorPla pla={pla} restantBloc={restant} esAdmin={false} />}
+
+      {potCorregir && (
+        <details className="group rounded-2xl border border-dashed border-stone-300">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-5 text-sm font-medium text-stone-500 [&::-webkit-details-marker]:hidden">
+            <Wrench className="size-4" aria-hidden />
+            Corregir com a administradora
+            <ChevronDown className="ml-auto size-4 transition-transform group-open:rotate-180" aria-hidden />
+          </summary>
+          <div className="px-1 pb-1">
+            <p className="px-4 pb-3 text-[13px] text-stone-500">
+              Només per corregir errors: aquí no s&apos;apliquen ses normes de dates.
+            </p>
+            <EditorPla pla={pla} restantBloc={restant} esAdmin />
+          </div>
+        </details>
+      )}
     </div>
   );
 }

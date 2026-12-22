@@ -51,7 +51,8 @@ puntuacions, fotos, rànquing i premis. Tota en català.
    npx supabase link --project-ref <REF_DEL_PROJECTE>   # el "ref" és a la URL del projecte
    npx supabase db push
    ```
-   Opció B: obre **SQL Editor** i executa, per ordre, els fitxers de `supabase/migrations/`.
+   Opció B: obre **SQL Editor** i executa, per ordre, tots els fitxers de `supabase/migrations/`
+   (ara en són 5).
    (No executis `supabase/seed.sql` a producció: són dades de prova.)
 3. **Configura el correu de l'admin** (SQL Editor):
    ```sql
@@ -110,8 +111,10 @@ Gmail (gratis, fins a 500 correus/dia):
    - veure qui ha entrat i **alliberar** un nom triat per error;
    - **llançar el sorteig** de l'ordre (31 de desembre) i el de parelles (finals d'agost), i
      anul·lar-los si cal;
-   - tornar un pla a esborrany ("desanunciar"). Des de la fitxa de qualsevol pla, l'admin pot
-     editar-ho tot sense les restriccions de les normes.
+   - tornar un pla a esborrany ("desanunciar"). A la fitxa d'un pla ja anunciat, l'admin té un
+     desplegable tancat «Corregir com a administradora» per editar-ho tot sense les normes de
+     dates. Els plans de les altres es veuen en mode lectura, i l'admin tampoc veu els
+     esborranys abans que s'anunciïn (també juga!).
 
 ### 2.5 El 31 de desembre
 
