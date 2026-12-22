@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
 import { Boto } from "@/components/ui/Boto";
 import { Avis, Camp, CampText, Missatge } from "@/components/ui/Camp";
 import { Targeta } from "@/components/ui/Targeta";
+import { DialegConfirmacio } from "@/components/ui/Dialeg";
 import { errorAnunci, errorDataDinsMes, errorMoure } from "@/lib/regles/normes";
 import { dateAMadrid, madridADate } from "@/lib/regles/temps";
 import { euros } from "@/lib/text";
@@ -27,6 +28,8 @@ export function EditorPla({ pla, restantBloc, esAdmin }: Props) {
   const [inici, setInici] = useState(pla.inici ? dateAMadrid(new Date(pla.inici)) : "");
   const [cost, setCost] = useState(pla.cost_previst != null ? String(Number(pla.cost_previst)) : "");
   const [ara] = useState(() => Date.now());
+  const [confirmarAnunci, setConfirmarAnunci] = useState(false);
+  const formAnunci = useRef<HTMLFormElement>(null);
 
   const anunciat = !!pla.anunciat_at;
   const dataInici = inici ? madridADate(inici) : null;
@@ -109,18 +112,24 @@ export function EditorPla({ pla, restantBloc, esAdmin }: Props) {
             Quan l&apos;anunciïs, totes el veuran i sa data quedarà fixada (només es podrà moure ±7 dies).
             Cal fer-ho com a mínim 7 dies abans.
           </p>
-          <form
-            action={accioAnunci}
-            className="mt-3 flex flex-col gap-3"
-            onSubmit={(e) => {
-              if (!confirm("Segur que vols anunciar es pla? Totes el veuran.")) e.preventDefault();
-            }}
-          >
+          <form ref={formAnunci} action={accioAnunci} className="mt-3 flex flex-col gap-3">
             <input type="hidden" name="slot" value={pla.slot_id} />
             {!pla.titol || !pla.inici ? <Avis>Primer desa es pla amb un títol i una data.</Avis> : avisAnunci && <Avis>{avisAnunci}</Avis>}
             {rAnunci?.error && <Missatge r={rAnunci} />}
-            <Boto type="submit" disabled={anunciant || !pla.titol || !pla.inici}>Anunciar es pla</Boto>
+            <Boto type="button" onClick={() => setConfirmarAnunci(true)} disabled={anunciant || !pla.titol || !pla.inici}>
+              {anunciant ? "Anunciant…" : "Anunciar es pla"}
+            </Boto>
           </form>
+          <DialegConfirmacio
+            obert={confirmarAnunci}
+            confirmacio={{
+              titol: "Anunciar es pla?",
+              text: "Totes el veuran i sa data quedarà fixada: només es podrà moure 7 dies endavant o enrere.",
+              boto: "Anunciar es pla",
+            }}
+            onTancar={() => setConfirmarAnunci(false)}
+            onConfirmar={() => formAnunci.current?.requestSubmit()}
+          />
         </Targeta>
       )}
 

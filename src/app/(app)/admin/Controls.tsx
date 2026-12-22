@@ -3,6 +3,7 @@
 import { useActionState, useState, useTransition } from "react";
 import { Boto, classesBoto } from "@/components/ui/Boto";
 import { Camp, Missatge } from "@/components/ui/Camp";
+import { DialegConfirmacio, type Confirmacio } from "@/components/ui/Dialeg";
 import { canviarCodi, type Resultat } from "./actions";
 
 /** Botó que demana confirmació i executa una acció d'admin. */
@@ -14,13 +15,14 @@ export function BotoAccio({
   petit = false,
 }: {
   text: string;
-  confirmacio: string;
+  confirmacio: Confirmacio;
   accio: () => Promise<Resultat>;
   variant?: "principal" | "secundari" | "perill";
   /** Botó compacte (per a llistes). */
   petit?: boolean;
 }) {
   const [r, setR] = useState<Resultat>(null);
+  const [obert, setObert] = useState(false);
   const [pendent, start] = useTransition();
   return (
     <div className={`flex flex-col gap-2 ${petit ? "shrink-0" : ""}`}>
@@ -29,14 +31,17 @@ export function BotoAccio({
         variant={variant}
         className={petit ? "min-h-9 w-auto px-3 text-[13px]" : ""}
         disabled={pendent}
-        onClick={() => {
-          if (!confirm(confirmacio)) return;
-          start(async () => setR(await accio()));
-        }}
+        onClick={() => setObert(true)}
       >
         {pendent ? "Un moment…" : text}
       </Boto>
       <Missatge r={r} />
+      <DialegConfirmacio
+        obert={obert}
+        confirmacio={confirmacio}
+        onTancar={() => setObert(false)}
+        onConfirmar={() => start(async () => setR(await accio()))}
+      />
     </div>
   );
 }

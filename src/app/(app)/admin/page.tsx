@@ -57,7 +57,7 @@ export default async function AdminPage() {
                 <BotoAccio
                   petit
                   text="Alliberar"
-                  confirmacio={`Alliberar es perfil de ${p.nom_complet}? Haurà de tornar a triar es nom.`}
+                  confirmacio={{ titol: `Alliberar es perfil de ${p.nom_complet}?`, text: "Haurà de tornar a entrar i triar es seu nom. Ses seves dades no es perden.", boto: "Alliberar" }}
                   accio={accions.alliberarPerfil.bind(null, p.id)}
                 />
               )}
@@ -73,12 +73,12 @@ export default async function AdminPage() {
             <p className="text-sm text-stone-600">Fet el {formatData(new Date(ordre.llancat_at))} a les {formatHora(new Date(ordre.llancat_at))}.</p>
             <Link href={`/sorteig/${ordre.id}`} className="text-sm font-medium text-cotorra-700 underline underline-offset-4">Tornar a veure s&apos;animació</Link>
             <BotoAccio variant="perill" text="Anul·lar es sorteig"
-              confirmacio="Segur? S'esborraran ses organitzadores de gener–agost i el podràs tornar a fer."
+              confirmacio={{ titol: "Anul·lar es sorteig des mesos?", text: "S'esborraran ses organitzadores de gener a agost i el podràs tornar a llançar.", boto: "Anul·lar es sorteig", perill: true }}
               accio={accions.resetSorteig.bind(null, "ordre_individual")} />
           </>
         ) : (
           <BotoAccio variant="principal" text="Llançar es sorteig"
-            confirmacio="Llançar es sorteig de s'ordre? Totes veuran es resultat."
+            confirmacio={{ titol: "Llançar es sorteig des mesos?", text: "Es decidirà quin mes de gener a agost organitza cadascuna. Totes veuran es resultat i només es podrà repetir anul·lant-lo.", boto: "Llançar es sorteig" }}
             accio={accions.llancarSorteig.bind(null, "ordre_individual")} />
         )}
       </Targeta>
@@ -90,12 +90,12 @@ export default async function AdminPage() {
             <p className="text-sm text-stone-600">Fet el {formatData(new Date(parelles.llancat_at))} a les {formatHora(new Date(parelles.llancat_at))}.</p>
             <Link href={`/sorteig/${parelles.id}`} className="text-sm font-medium text-cotorra-700 underline underline-offset-4">Tornar a veure s&apos;animació</Link>
             <BotoAccio variant="perill" text="Anul·lar es sorteig de parelles"
-              confirmacio="Segur? S'esborraran ses parelles i el podràs tornar a fer."
+              confirmacio={{ titol: "Anul·lar es sorteig de parelles?", text: "S'esborraran ses parelles i es mesos de setembre a desembre, i el podràs tornar a llançar.", boto: "Anul·lar es sorteig", perill: true }}
               accio={accions.resetSorteig.bind(null, "parelles")} />
           </>
         ) : (
           <BotoAccio text="Llançar es sorteig de parelles"
-            confirmacio="Llançar es sorteig de parelles? (Toca a finals d'agost.)"
+            confirmacio={{ titol: "Llançar es sorteig de parelles?", text: "Toca a finals d'agost. Es formaran 4 parelles i se'ls assignarà un mes de setembre a desembre. Totes veuran es resultat.", boto: "Llançar es sorteig" }}
             accio={accions.llancarSorteig.bind(null, "parelles")} />
         )}
       </Targeta>
@@ -111,7 +111,7 @@ export default async function AdminPage() {
               <Link href={`/pla/${p.mes}`} className="flex-1 text-[15px] font-medium text-tinta">
                 {majuscula(MESOS[p.mes - 1])}: {p.titol}
               </Link>
-              <BotoAccio petit text="Desanunciar" confirmacio="Tornar aquest pla a esborrany?"
+              <BotoAccio petit text="Desanunciar" confirmacio={{ titol: "Tornar aquest pla a esborrany?", text: "Ses altres deixaran de veure'l fins que s'anunciï de nou.", boto: "Desanunciar" }}
                 accio={accions.desanunciarPla.bind(null, p.slot_id)} />
             </div>
           ))}

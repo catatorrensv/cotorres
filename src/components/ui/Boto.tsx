@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes } from "react";
 
-type Variant = "principal" | "secundari" | "perill" | "subtil" | "clar";
+type Variant = "principal" | "secundari" | "perill" | "alerta" | "subtil" | "neutre" | "clar";
 
 /*
  * Botons: sòlids i sobris. Alçada mínima de 48 px (zona tàctil còmoda),
@@ -10,7 +10,10 @@ const ESTILS: Record<Variant, string> = {
   principal: "bg-cotorra-800 text-white hover:bg-cotorra-900 active:bg-cotorra-950",
   secundari: "bg-white text-tinta ring-1 ring-inset ring-stone-300 hover:bg-stone-50 active:bg-stone-100",
   perill: "bg-white text-coral-700 ring-1 ring-inset ring-coral-300 hover:bg-coral-50",
+  /** Confirmació d'una acció destructiva. */
+  alerta: "bg-coral-600 text-white hover:bg-coral-700 active:bg-coral-700",
   subtil: "bg-transparent text-cotorra-800 hover:bg-cotorra-50",
+  neutre: "bg-transparent text-stone-600 hover:bg-stone-100",
   /** Sobre fons fosc. */
   clar: "bg-white text-cotorra-950 hover:bg-crema active:bg-stone-200",
 };
