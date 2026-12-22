@@ -70,19 +70,40 @@ describe("català de Mallorca", () => {
   });
 });
 
-import { estatBloc } from "../regles/normes";
+import { guardiola, restantSensePla } from "../regles/normes";
 describe("guardiola", () => {
   const plans = [
     { mes: 1, estat: "fet", cost_real: 35, cost_previst: 30 },
-    { mes: 2, estat: "anunciat", cost_real: null, cost_previst: 20 },
+    { mes: 2, estat: "anunciat", cost_real: null, cost_previst: "20.00" },
     { mes: 3, estat: "pendent", cost_real: null, cost_previst: null },
     { mes: 4, estat: "pendent", cost_real: null, cost_previst: null },
   ];
-  it("suma el cost real (o el previst) del bloc", () => {
-    expect(estatBloc(plans, 1)).toEqual({ gastat: 55, restant: 45, perPla: 45 });
+  it("suma el cost real (o el previst) i suggereix per als plans pendents", () => {
+    const [b1] = guardiola(plans);
+    expect(b1).toMatchObject({ pressupost: 100, gastat: 55, restant: 45, pendents: 1, perPla: 45 });
+    expect(b1.plans.map((p) => p.tipus)).toEqual(["real", "previst", null]);
   });
-  it("pot excloure el pla que s'està editant", () => {
-    expect(estatBloc(plans, 1, 3)).toEqual({ gastat: 55, restant: 45, perPla: 45 });
-    expect(estatBloc(plans, 1, 2)).toEqual({ gastat: 35, restant: 65, perPla: 32.5 });
+  it("el sobrant passa al bloc següent quan el bloc està tancat", () => {
+    const tot = [
+      { mes: 1, estat: "fet", cost_real: 35, cost_previst: null },
+      { mes: 2, estat: "fet", cost_real: 20, cost_previst: null },
+      { mes: 3, estat: "fet", cost_real: 25, cost_previst: null },
+    ];
+    const [b1, b2] = guardiola(tot);
+    expect(b1).toMatchObject({ restant: 20, tancat: true });
+    expect(b2).toMatchObject({ arrossegat: 20, pressupost: 120, perPla: 40, esperaSobrant: false });
+  });
+  it("si el bloc anterior no s'ha tancat, encara no arrossega res", () => {
+    const [, b2] = guardiola(plans);
+    expect(b2).toMatchObject({ arrossegat: 0, pressupost: 100, esperaSobrant: true });
+  });
+  it("si un bloc es passa, no es descompta del següent", () => {
+    const car = [1, 2, 3].map((mes) => ({ mes, estat: "fet", cost_real: mes === 1 ? 130 : 0, cost_previst: null }));
+    const [b1, b2] = guardiola(car);
+    expect(b1.restant).toBe(-30);
+    expect(b2).toMatchObject({ arrossegat: 0, pressupost: 100 });
+  });
+  it("calcula el que queda sense el pla que s'edita", () => {
+    expect(restantSensePla(plans, 2)).toBe(65);
   });
 });

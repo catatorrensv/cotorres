@@ -41,4 +41,17 @@ export type PlaVista = {
   inici_anunciat: string | null;
   estat: EstatPla;
   updated_at: string | null;
+  /** Data límit per confirmar l'assistència (la posa l'organitzadora). */
+  limit_confirmacio: string | null;
+  /** Pla extra opcional, fora del pressupost. */
+  extra_titol: string | null;
+  extra_descripcio: string | null;
+  extra_cost: number | null;
+};
+
+export type Assistencia = {
+  profile_id: string;
+  ve: boolean;
+  extra: boolean | null;
+  updated_at: string;
 };

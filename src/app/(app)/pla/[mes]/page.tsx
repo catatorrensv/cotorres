@@ -9,9 +9,12 @@ import { Mascota } from "@/components/Mascota";
 import { Targeta } from "@/components/ui/Targeta";
 import { getAny } from "@/lib/dades";
 import { enllacGoogle } from "@/lib/ics";
-import { estatBloc } from "@/lib/regles/normes";
+import { restantSensePla } from "@/lib/regles/normes";
 import { MESOS, deMes, formatData, formatHora } from "@/lib/regles/temps";
 import { euros, majuscula } from "@/lib/text";
+import { getCotorra } from "@/lib/sessio";
+import type { Assistencia as Resposta } from "@/lib/tipus";
+import { Assistencia } from "./Assistencia";
 import { EditorPla } from "./EditorPla";
 
 function mesDeParams(mes: string) {
@@ -29,7 +32,7 @@ export default async function PlaPage({ params }: PageProps<"/pla/[mes]">) {
   const mes = mesDeParams((await params).mes);
   if (!mes) notFound();
 
-  const { plans, jo, perfil, organitzadores } = await getAny();
+  const { plans, jo, perfil, perfils, organitzadores } = await getAny();
   const pla = plans.find((p) => p.mes === mes);
   if (!pla) notFound();
 
@@ -40,9 +43,23 @@ export default async function PlaPage({ params }: PageProps<"/pla/[mes]">) {
   const potCorregir = !pla.es_meva && jo.is_admin && !!pla.anunciat_at;
   const inici = pla.inici ? new Date(pla.inici) : null;
   const final = pla.final_aprox ? new Date(pla.final_aprox) : null;
-  const restant = estatBloc(plans, pla.bloc, pla.mes).restant;
+  const restant = restantSensePla(plans, pla.mes);
 
   const acabat = pla.estat === "fet";
+
+  // Assistència (només quan el pla és anunciat).
+  const { supabase } = await getCotorra();
+  const { data: respostes } = pla.plan_id && pla.anunciat_at
+    ? await supabase
+        .from("assistencia")
+        .select("profile_id, ve, extra, updated_at")
+        .eq("plan_id", pla.plan_id)
+        .overrideTypes<Resposta[], { merge: false }>()
+    : { data: [] as Resposta[] };
+  const ara = new Date().getTime();
+  const obert =
+    !!pla.anunciat_at && !!inici && inici.getTime() > ara &&
+    (!pla.limit_confirmacio || new Date(pla.limit_confirmacio).getTime() >= ara);
 
   return (
     <div className="flex flex-col gap-6">
@@ -112,6 +129,21 @@ export default async function PlaPage({ params }: PageProps<"/pla/[mes]">) {
             <p className="border-t border-stone-100 pt-5 leading-relaxed whitespace-pre-line text-stone-700">{pla.descripcio}</p>
           )}
 
+          {pla.extra_titol && (
+            <div className="rounded-xl border border-dashed border-stone-300 p-4">
+              <p className="flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">
+                Pla extra <span className="normal-case tracking-normal font-medium text-stone-400">fora de pressupost</span>
+              </p>
+              <p className="mt-1.5 text-[15px] font-medium">{pla.extra_titol}</p>
+              {pla.extra_descripcio && (
+                <p className="mt-1 text-sm leading-relaxed whitespace-pre-line text-stone-600">{pla.extra_descripcio}</p>
+              )}
+              {pla.extra_cost != null && (
+                <p className="mt-1 text-sm text-stone-500 tabular-nums">Uns {euros(Number(pla.extra_cost))} per persona</p>
+              )}
+            </div>
+          )}
+
           {pla.anunciat_at && inici && !acabat && (
             <div className="grid grid-cols-2 gap-2 border-t border-stone-100 pt-5">
               <a
@@ -149,6 +181,20 @@ export default async function PlaPage({ params }: PageProps<"/pla/[mes]">) {
             </p>
           )}
         </Targeta>
+      )}
+
+      {pla.anunciat_at && pla.plan_id && (
+        <Assistencia
+          slot={pla.slot_id}
+          jo={jo.id}
+          persones={perfils.filter((p) => p.user_id || pla.organitzadores.includes(p.id))}
+          organitzadores={pla.organitzadores}
+          respostes={respostes ?? []}
+          limit={pla.limit_confirmacio}
+          extraTitol={pla.extra_titol}
+          obert={obert}
+          ara={ara}
+        />
       )}
 
       {potEditar && <EditorPla pla={pla} restantBloc={restant} esAdmin={false} />}

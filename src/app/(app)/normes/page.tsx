@@ -25,9 +25,10 @@ const NORMES: { titol: string; text: React.ReactNode; app?: string }[] = [
       <>
         100 € per persona per cada bloc de 3 plans: gen–mar, abr–jun, jul–set i oct–des (400 € s&apos;any).
         Si un pla és car, es següents des bloc s&apos;han d&apos;ajustar a allò que queda. Es cost ho inclou tot.
+        Si en un bloc sobren doblers, passen al bloc següent; si se&apos;n gasten més, no es descompten del següent.
       </>
     ),
-    app: "S'app t'avisa si un pla supera allò que queda al bloc.",
+    app: "S'app t'avisa si un pla supera allò que queda al bloc, i sa guardiola mostra es desglossament per pla.",
   },
   {
     titol: "Temps juntes",
@@ -37,6 +38,17 @@ const NORMES: { titol: string; text: React.ReactNode; app?: string }[] = [
         juntes: un sopar, un berenar, una copa…
       </>
     ),
+  },
+  {
+    titol: "Confirmar assistència i pla extra",
+    text: (
+      <>
+        Cada cotorra diu si hi va o no abans de sa data límit que posa s&apos;organitzadora. Es pla pot tenir un{" "}
+        <strong>pla extra</strong> opcional (un sopar, una copa…) que va <strong>fora de pressupost</strong>: cadascuna
+        tria si s&apos;hi queda.
+      </>
+    ),
+    app: "S'app no deixa respondre un cop passada sa data límit.",
   },
   {
     titol: "Anunci amb antelació",

@@ -100,6 +100,26 @@ export function EditorPla({ pla, restantBloc, esAdmin }: Props) {
             onChange={(e) => setCost(e.target.value)} placeholder="30"
             ajuda={`Queden ${euros(Math.max(0, restantBloc))} per persona en aquest bloc.`} />
           {avisCost && <Avis>{avisCost}</Avis>}
+
+          <Camp etiqueta="Data límit per confirmar assistència (opcional)" name="limit_confirmacio" type="datetime-local"
+            defaultValue={pla.limit_confirmacio ? dateAMadrid(new Date(pla.limit_confirmacio)) : ""}
+            max={inici || undefined}
+            ajuda="Fins quan poden dir si hi van. Ha de ser abans des pla." />
+
+          <fieldset className="mt-2 flex flex-col gap-3 rounded-xl border border-dashed border-stone-300 p-4">
+            <legend className="px-1 text-sm font-medium text-stone-700">Pla extra (opcional)</legend>
+            <p className="-mt-1 text-[13px] leading-snug text-stone-500">
+              Per allargar sa vetlada: un sopar, una copa… Va <strong className="font-semibold">fora de pressupost</strong> i
+              cadascuna tria si s&apos;hi queda.
+            </p>
+            <Camp etiqueta="Què farem" name="extra_titol" defaultValue={pla.extra_titol ?? ""} maxLength={120}
+              placeholder="Sopar a sa pizzeria des poble" />
+            <CampText etiqueta="Detalls" name="extra_descripcio" rows={2} defaultValue={pla.extra_descripcio ?? ""}
+              maxLength={2000} placeholder="Qui vulgui, ens quedam a sopar." />
+            <Camp etiqueta="Cost aproximat per persona (€)" name="extra_cost" inputMode="decimal"
+              defaultValue={pla.extra_cost != null ? Number(pla.extra_cost) : ""} placeholder="20" />
+          </fieldset>
+
           <Missatge r={rPla} />
           <Boto type="submit" disabled={desant}>{desant ? "Desant…" : "Desar"}</Boto>
         </form>

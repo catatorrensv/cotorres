@@ -52,7 +52,7 @@ puntuacions, fotos, rànquing i premis. Tota en català.
    npx supabase db push
    ```
    Opció B: obre **SQL Editor** i executa, per ordre, tots els fitxers de `supabase/migrations/`
-   (ara en són 5).
+   (ara en són 6).
    (No executis `supabase/seed.sql` a producció: són dades de prova.)
 3. **Configura el correu de l'admin** (SQL Editor):
    ```sql
@@ -208,6 +208,9 @@ scripts/generar-icones.mjs
 | Anunciar com a mínim 7 dies abans | `anunciar_pla` |
 | Moure la data ±7 dies respecte de l'anunciada | `desar_pla` (es registra a `plan_date_changes`) |
 | Ningú veu el pla abans que s'anunciï (només la pista) | vista `v_plans` |
+| Confirmar assistència abans de la data límit | `respondre_assistencia` |
+| Pla extra opcional, fora de pressupost | camps `extra_*` de `plans` (no compta a la guardiola) |
+| Sobrant d'un bloc passa al següent (un cop fet el bloc); el dèficit no | `guardiola()` a `src/lib/regles/normes.ts` |
 | L'admin pot corregir-ho tot | totes les funcions comproven `es_admin()` |
 
 Les mateixes regles són a `src/lib/regles/normes.ts` per avisar a la UI abans d'enviar.

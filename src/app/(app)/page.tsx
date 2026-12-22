@@ -6,7 +6,7 @@ import { CompteEnrere } from "@/components/CompteEnrere";
 import { Mascota } from "@/components/Mascota";
 import { Seccio, Targeta } from "@/components/ui/Targeta";
 import { getAny, properPla } from "@/lib/dades";
-import { blocDeMes, estatBloc, PRESSUPOST_PER_BLOC } from "@/lib/regles/normes";
+import { blocDeMes, guardiola as calcularGuardiola } from "@/lib/regles/normes";
 import { MESOS, deMes, formatData, formatHora, partsMadrid } from "@/lib/regles/temps";
 import { getCotorra } from "@/lib/sessio";
 import { euros, majuscula } from "@/lib/text";
@@ -32,8 +32,8 @@ export default async function IniciPage() {
   const avui = new Date();
   const ara = partsMadrid(avui);
   const blocActual = ara.any < 2027 ? 1 : ara.any > 2027 ? 4 : blocDeMes(ara.mes);
-  const guardiola = estatBloc(plans, blocActual);
-  const percent = Math.min(100, (guardiola.gastat / PRESSUPOST_PER_BLOC) * 100);
+  const guardiola = calcularGuardiola(plans)[blocActual - 1];
+  const percent = Math.min(100, (guardiola.gastat / guardiola.pressupost) * 100);
 
   return (
     <div className="flex flex-col gap-6">
@@ -119,27 +119,33 @@ export default async function IniciPage() {
         </Link>
       )}
 
-      <Targeta className="flex flex-col gap-4">
-        <Seccio etiqueta={`Guardiola · ${MESOS[(blocActual - 1) * 3].slice(0, 3)}–${MESOS[(blocActual - 1) * 3 + 2].slice(0, 3)}`} />
-        <div className="flex items-baseline justify-between">
+      <Link href="/guardiola" className="group">
+        <Targeta className="flex flex-col gap-4 transition-colors group-hover:bg-stone-50">
+          <Seccio
+            etiqueta={`Guardiola · ${MESOS[(blocActual - 1) * 3].slice(0, 3)}–${MESOS[(blocActual - 1) * 3 + 2].slice(0, 3)}`}
+            accio={<ChevronRight className="size-5 text-stone-400" aria-hidden />}
+          />
           <p>
             <span className="font-display text-4xl font-light tabular-nums">{euros(Math.max(0, guardiola.restant))}</span>
             <span className="ml-2 text-sm text-stone-500">disponibles per persona</span>
           </p>
-        </div>
-        <div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-stone-100">
-            <div
-              className={`h-full rounded-full ${guardiola.restant < 0 ? "bg-coral-400" : "bg-cotorra-600"}`}
-              style={{ width: `${percent}%` }}
-            />
+          <div>
+            <div className="h-1.5 overflow-hidden rounded-full bg-stone-100">
+              <div
+                className={`h-full rounded-full ${guardiola.restant < 0 ? "bg-coral-400" : "bg-cotorra-600"}`}
+                style={{ width: `${percent}%` }}
+              />
+            </div>
+            <p className="mt-2 flex justify-between text-xs text-stone-500 tabular-nums">
+              <span>Gastat {euros(guardiola.gastat)}</span>
+              <span>
+                Pressupost {euros(guardiola.pressupost)}
+                {guardiola.arrossegat > 0 && ` (inclou ${euros(guardiola.arrossegat)} de sobrant)`}
+              </span>
+            </p>
           </div>
-          <p className="mt-2 flex justify-between text-xs text-stone-500 tabular-nums">
-            <span>Gastat {euros(guardiola.gastat)}</span>
-            <span>Pressupost {euros(PRESSUPOST_PER_BLOC)}</span>
-          </p>
-        </div>
-      </Targeta>
+        </Targeta>
+      </Link>
     </div>
   );
 }
